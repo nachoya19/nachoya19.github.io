@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SENTINEL · Presentación Sprint 3 y Anexo Q&amp;A</title>
+  <meta name="description"
+    content="Presentación ejecutiva del Sprint 3 de Proyecto Sentinel: defensa de 7 minutos, demo MVP en vivo, validación con clientes reales y anexo técnico.">
+
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><polygon points='16,2 30,7 30,18 16,30 2,18 2,7' fill='%23070a12' stroke='%2300e5ff' stroke-width='2.5'/><circle cx='16' cy='15' r='4.5' fill='%2300ff66'/></svg>">
+
+  <!-- Tipografías corporativas Sentinel (máximo 2 familias) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- Overlay CRT opcional (desactivado por defecto para máxima nitidez en proyector) -->
+  <div id="crt-overlay" class="crt-overlay disabled" aria-hidden="true"></div>
+
+  <div id="app-container">
+
+    <!-- ====================================================================
+         HUD SUPERIOR
+         ==================================================================== -->
+    <header class="hud-top">
+      <div class="hud-left">
+        <span class="hud-brand">
+          <span class="hud-live-dot" aria-hidden="true"></span>
+          <span>SENTINEL · SPRINT 3</span>
+        </span>
+        <span class="hud-block-pill" id="hud-block-pill">PRINCIPAL</span>
+        <button type="button" class="hud-pending-btn" id="btn-open-pending"
+          title="Ver secciones pendientes de completar (Tecla P)">
+          <span aria-hidden="true">⚠</span>
+          <span id="hud-pending-count">0 PENDIENTES</span>
+        </button>
+      </div>
+
+      <div class="hud-center">
+        <div class="hud-stage-counter tabular" id="hud-stage-display">SLIDE 01 / 08</div>
+        <div class="hud-time-slot tabular" id="hud-time-slot">0:00 - 0:30 · Nacho &amp; Alberto</div>
+      </div>
+
+      <div class="hud-right">
+        <button type="button" class="hud-timer-btn tabular" id="btn-timer"
+          title="Clic: pausar/reanudar · Doble clic: reiniciar cronómetro de 7 minutos">
+          <span aria-hidden="true">⏱</span>
+          <span id="hud-timer-text">00:00 / 07:00</span>
+        </button>
+        <button type="button" class="btn-pdf-export" id="btn-print-pdf"
+          title="Exportar presentación completa (Principal + Anexo) a PDF 16:9">
+          📄 PDF
+        </button>
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         VIEWPORT DE DIAPOSITIVAS (8 PRINCIPALES + 9 ANEXO Q&A)
+         ==================================================================== -->
+    <main class="viewport">
+      <div class="slide-wrapper">
+
+        <!-- ================================================================
+             SLIDE 1: PORTADA (0:00 - 0:30)
+             ================================================================ -->
+        <section class="slide active" id="slide-1" data-idx="0" data-block="main" data-code="01 / 08"
+          data-title="Portada" data-slot="0:00 - 0:30 · Nacho &amp; Alberto">
+          <div class="slide-inner">
+            <div class="cover-stage">
+              <div class="cover-logo-row">
+                <svg class="cover-shield" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                  <polygon points="50,5 90,20 90,55 50,95 10,55 10,20" stroke="#00e5ff" stroke-width="4"
+                    fill="rgba(0, 229, 255, 0.12)" />
+                  <polygon points="50,18 78,30 78,52 50,80 22,52 22,30" stroke="#ff3366" stroke-width="2.5"
+                    fill="rgba(255, 51, 102, 0.08)" />
+                  <circle cx="50" cy="46" r="11" fill="#00ff66" />
+                  <path d="M44 46 L48 50 L56 42" stroke="#070a12" stroke-width="3" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+                <h1 class="cover-title">SENTINEL</h1>
+              </div>
+
+              <p class="cover-slogan">«Sentinel: no formamos empleados; entrenamos instintos»</p>
+
+              <div class="cover-team-strip" aria-label="Integrantes del equipo Sentinel">
+                <div class="team-chip">
+                  <img src="../assets/avatars/avatar_ivan_full.png" alt="Iván" class="team-chip-avatar">
+                  <span class="team-chip-name">Iván</span>
+                  <span class="team-chip-role">Product Owner</span>
+                </div>
+                <div class="team-chip">
+                  <img src="../assets/avatars/avatar_nico_full.png" alt="Nicolás" class="team-chip-avatar">
+                  <span class="team-chip-name">Nicolás</span>
+                  <span class="team-chip-role">Scrum Master</span>
+                </div>
+                <div class="team-chip is-presenter">
+                  <img src="../assets/avatars/avatar_nacho_full.png" alt="Nacho" class="team-chip-avatar">
+                  <span class="team-chip-name">Nacho</span>
+                  <span class="team-chip-role">Ponente · Dev</span>
+                </div>
+                <div class="team-chip">
+                  <img src="../assets/avatars/avatar_mario_full.png" alt="Mario" class="team-chip-avatar">
+                  <span class="team-chip-name">Mario</span>
+                  <span class="team-chip-role">UX y Testing</span>
+                </div>
+                <div class="team-chip">
+                  <img src="../assets/avatars/avatar_miguel_full.png" alt="Miguel" class="team-chip-avatar">
+                  <span class="team-chip-name">Miguel</span>
+                  <span class="team-chip-role">Backend</span>
+                </div>
+                <div class="team-chip is-presenter">
+                  <img src="../assets/avatars/avatar_alberto_full.png" alt="Alberto" class="team-chip-avatar">
+                  <span class="team-chip-name">Alberto</span>
+                  <span class="team-chip-role">Ponente · Dev</span>
+                </div>
+              </div>
+
+              <div class="cover-actions">
+                <button type="button" class="btn-primary-hero" id="btn-start-deck">
+                  ▶ INICIAR DEFENSA (7 MIN)
+                </button>
+                <a href="https://sentinel-proyecto.vercel.app" target="_blank" rel="noopener noreferrer"
+                  class="cover-webapp-link">
+                  🌐 sentinel-proyecto.vercel.app
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="print-slide-footer">
+            <span>SENTINEL · SPRINT 3</span>
+            <span>SLIDE 01 / 08 · PORTADA</span>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 2: EL PROBLEMA - PROBLEM STATEMENT (0:30 - 1:00)
+             ================================================================ -->
+        <section class="slide" id="slide-2" data-idx="1" data-block="main" data-code="02 / 08"
+          data-title="El Problema: Problem Statement" data-slot="0:30 - 1:00 · Nacho">
+          <div class="slide-inner">
+            <div class="slide-head">
+              <h2 class="slide-title">Un solo clic cuesta hasta <span class="text-danger">80.000 €</span></h2>
+              <p class="slide-lead">El perímetro técnico ya no basta cuando el ataque apunta directo a la bandeja de entrada.</p>
+            </div>
+
+            <div class="problem-grid">
+              <div class="problem-kpis">
+                <div class="kpi-hero-block danger">
+                  <div class="kpi-big-num text-danger">33,1%</div>
+                  <div class="kpi-text-col">
+                    <div class="kpi-headline">De los empleados cae en phishing sin formación</div>
+                    <div class="kpi-source">Fuente: KnowBe4 Benchmarking Report 2025</div>
+                  </div>
+                </div>
+
+                <div class="kpi-hero-block cyan">
+                  <div class="kpi-big-num text-cyan">60%</div>
+                  <div class="kpi-text-col">
+                    <div class="kpi-headline">De las brechas implican factor humano</div>
+                    <div class="kpi-source">Fuente: Verizon Data Breach Investigations Report 2025</div>
+                  </div>
+                </div>
+
+                <div class="kpi-hero-block gold">
+                  <div class="kpi-big-num text-gold">35k-80k €</div>
+                  <div class="kpi-text-col">
+                    <div class="kpi-headline">Coste medio por ataque exitoso en pymes</div>
+                    <div class="kpi-source">Fuente: ITGlobal / INCIBE (impacto medio en pymes)</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="incibe-chart-panel">
+                <div class="chart-panel-top">
+                  <div>
+                    <div class="chart-panel-title">Incidentes en España (INCIBE 2025)</div>
+                    <div class="kpi-source">Crecimiento interanual registrado en el ecosistema nacional</div>
+                  </div>
+                  <div class="chart-growth-num">+26%</div>
+                </div>
+
+                <svg class="incibe-svg" viewBox="0 0 520 220" role="img"
+                  aria-label="Evolución de incidentes en España: incremento del 26% hasta 122.223 incidentes en 2025">
+                  <defs>
+                    <linearGradient id="incibe-area" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#ff3366" stop-opacity="0.38" />
+                      <stop offset="100%" stop-color="#ff3366" stop-opacity="0.02" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Líneas guía -->
+                  <line x1="45" y1="36" x2="485" y2="36" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4" />
+                  <line x1="45" y1="104" x2="485" y2="104" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4" />
+                  <line x1="45" y1="172" x2="485" y2="172" stroke="rgba(255,255,255,0.18)" />
+
+                  <!-- Barras comparativas -->
+                  <rect x="95" y="96" width="90" height="76" rx="6" fill="rgba(0, 229, 255, 0.25)" stroke="#00e5ff" stroke-width="2" />
+                  <text x="140" y="84" fill="#cbd5e1" font-size="16" font-weight="700" text-anchor="middle">~97.000</text>
+                  <text x="140" y="198" fill="#94a3b8" font-size="15" font-weight="600" text-anchor="middle">2024</text>
+
+                  <rect x="315" y="42" width="110" height="130" rx="6" fill="url(#incibe-area)" stroke="#ff3366" stroke-width="2.5" />
+                  <text x="370" y="28" fill="#ff3366" font-size="22" font-weight="700" text-anchor="middle">122.223</text>
+                  <text x="370" y="198" fill="#f4f7fc" font-size="15" font-weight="700" text-anchor="middle">2025 (INCIBE)</text>
+
+                  <!-- Flecha de tendencia -->
+                  <path d="M 195 92 L 300 48" stroke="#ffbe0b" stroke-width="3" stroke-dasharray="6 4" />
+                  <polygon points="306,45 294,44 299,55" fill="#ffbe0b" />
+                  <rect x="215" y="48" width="66" height="26" rx="13" fill="#ffbe0b" />
+                  <text x="248" y="66" fill="#070a12" font-size="14" font-weight="700" text-anchor="middle">+26%</text>
+                </svg>
+
+                <div class="chart-panel-foot">
+                  <span>Objetivo crítico: pymes sin equipo dedicado de ciberseguridad</span>
+                  <strong class="text-danger tabular">122.223 casos</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="slide-sources">
+              <strong>Fuentes:</strong> KnowBe4 Benchmarking Report 2025 · Verizon DBIR 2025 · INCIBE Balance de Ciberseguridad 2025 (122.223 incidentes; 25.133 de phishing) · ITGlobal.
+            </div>
+          </div>
+          <div class="print-slide-footer">
+            <span>SENTINEL · SPRINT 3</span>
+            <span>SLIDE 02 / 08 · PROBLEM STATEMENT</span>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 3: BUYER VS USER PERSONA (1:00 - 1:30)
+             ================================================================ -->
+        <section class="slide" id="slide-3" data-idx="2" data-block="main" data-code="03 / 08"
+          data-title="Buyer vs. User Persona" data-slot="1:00 - 1:30 · Nacho">
+          <div class="slide-inner">
+            <div class="slide-head">
+              <h2 class="slide-title">Quien compra busca <span class="text-cyan">métricas</span>; quien usa sufre <span class="text-danger">prisas</span></h2>
+              <p class="slide-lead">Dos realidades distintas dentro de la misma pyme de 120 empleados.</p>
+            </div>
+
+            <div class="persona-grid">
+              <!-- Buyer Persona -->
+              <article class="persona-card buyer">
+                <div class="persona-header">
+                  <img src="assets/persona_buyer.png" alt="Javier, Buyer Persona" class="persona-portrait">
+                  <div class="persona-meta">
+                    <span class="persona-role-line text-cyan">BUYER PERSONA · QUIEN PAGA</span>
+                    <h3 class="persona-name">Javier, 45 años</h3>
+                    <p class="persona-context">Responsable de IT / Gerente · Pyme de 120 empleados sin equipo de seguridad</p>
+                  </div>
+                </div>
+
+                <blockquote class="persona-quote">
+                  «Dirección me exige métricas reales de riesgo y solo tengo una auditoría estática al año.»
+                </blockquote>
+
+                <ul class="persona-points">
+                  <li><strong class="text-cyan">✓</strong> Necesita justificar el cumplimiento (RGPD / NIS2) en minutos.</li>
+                  <li><strong class="text-cyan">✓</strong> No puede dedicar horas de ingeniería a montar servidores o listas blancas.</li>
+                </ul>
+              </article>
+
+              <!-- User Persona -->
+              <article class="persona-card user">
+                <div class="persona-header">
+                  <img src="assets/persona_user.png" alt="Empleada de Administración y RRHH, User Persona"
+                    class="persona-portrait">
+                  <div class="persona-meta">
+                    <span class="persona-role-line text-danger">USER PERSONA · QUIEN USA</span>
+                    <h3 class="persona-name">Admin / RRHH</h3>
+                    <p class="persona-context">Perfil administrativo · Alto volumen diario de facturas, CVs y proveedores</p>
+                  </div>
+                </div>
+
+                <blockquote class="persona-quote">
+                  «Entre 80 correos al día y prisas de cierre, abro el PDF antes de pensar si es falso.»
+                </blockquote>
+
+                <ul class="persona-points">
+                  <li><strong class="text-danger">!</strong> Sufre fatiga digital y presión operativa constante.</li>
+                  <li><strong class="text-danger">!</strong> Olvida los cursos largos de vídeo; necesita entrenar reflejos en 3 minutos.</li>
+                </ul>
+              </article>
+            </div>
+
+            <div class="slide-sources">
+              <strong>Marco normativo de referencia:</strong> Reglamento (UE) 2016/679 (RGPD) · Directiva (UE) 2022/2555 (NIS2) · Arquetipos definidos para pyme española sin equipo dedicado de seguridad.
+            </div>
+          </div>
+          <div class="print-slide-footer">
+            <span>SENTINEL · SPRINT 3</span>
+            <span>SLIDE 03 / 08 · BUYER VS USER PERSONA</span>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 4: CUSTOMER JOURNEY (1:30 - 1:50)
+             ================================================================ -->
+        <section class="slide" id="slide-4" data-idx="3" data-block="main" data-code="04 / 08"
+          data-title="El Problema: Customer Journey" data-slot="1:30 - 1:50 · Nacho">
+          <div class="slide-inner">
+            <div class="slide-head">
+              <h2 class="slide-title">De una auditoría en verde a <span class="text-danger">254 días</span> de brecha</h2>
+              <p class="slide-lead">Los 3 momentos de fricción que rompen la defensa actual de una pyme.</p>
+            </div>
+
+            <div class="journey-track">
+              <article class="journey-step step-ok">
+                <div class="journey-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                    <path d="m9 16 2 2 4-4" />
+                  </svg>
+                </div>
+                <div class="journey-metric text-green">1 DÍA</div>
+                <h3 class="journey-title">Auditoría anual en verde</h3>
+                <p class="journey-desc">Falsa sensación de seguridad basada en una foto fija de un solo día al año.</p>
+                <div class="journey-source">Contexto habitual en auditorías anuales</div>
+              </article>
+
+              <div class="journey-arrow" aria-hidden="true">→</div>
+
+              <article class="journey-step step-warn">
+                <div class="journey-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </div>
+                <div class="journey-metric text-gold">&lt; 60 s</div>
+                <h3 class="journey-title">Un empleado cae al instante</h3>
+                <p class="journey-desc">El clic ocurre bajo estrés y solo <strong>1 de cada 5</strong> llega a reportarlo a IT.</p>
+                <div class="journey-source">Fuente: Verizon DBIR 2025</div>
+              </article>
+
+              <div class="journey-arrow" aria-hidden="true">→</div>
+
+              <article class="journey-step step-crit">
+                <div class="journey-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                  </svg>
+                </div>
+                <div class="journey-metric text-danger">254 DÍAS</div>
+                <h3 class="journey-title">Detección tardía</h3>
+                <p class="journey-desc">Meses hasta detectar y contener la intrusión mientras el daño crece en silencio.</p>
+                <div class="journey-source">Fuente: IBM / Ponemon Cost of a Data Breach</div>
+              </article>
+            </div>
+
+            <div class="slide-sources">
+              <strong>Fuentes:</strong> Verizon DBIR 2025 (tiempo mediano de clic &lt; 60 s y ~20% de reporte a IT) · IBM Security / Ponemon Cost of a Data Breach Report (~254 días de detección y contención en ingeniería social).
+            </div>
+          </div>
+          <div class="print-slide-footer">
+            <span>SENTINEL · SPRINT 3</span>
+            <span>SLIDE 04 / 08 · CUSTOMER JOURNEY</span>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 5: LA SOLUCIÓN - COMPETENCIA Y USP (1:50 - 2:15)
+             ================================================================ -->
+        <section class="slide" id="slide-5" data-idx="4" data-block="main" data-code="05 / 08"
+          data-title="La Solución: Competencia (USP)" data-slot="1:50 - 2:15 · Alberto">
+          <div class="slide-inner">
+            <div class="slide-head">
+              <h2 class="slide-title">Entrenamiento real en <span class="text-green">3 minutos</span>, no teoría anual</h2>
+              <p class="slide-lead">Frente a gigantes corporativos lentos, Sentinel activa reflejos desde el primer día.</p>
+            </div>
+
+            <table class="usp-table">
+              <thead>
+                <tr>
+                  <th class="usp-col-dim">Criterio</th>
+                  <th class="usp-col-bad text-danger">Plataformas tradicionales (KnowBe4, Proofpoint)</th>
+                  <th class="usp-col-good text-green">Sentinel (Pymes)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="usp-col-dim">Formato</td>
+                  <td class="usp-col-bad"><span class="usp-mark-bad">✗</span>Cursos teóricos anuales de horas</td>
+                  <td class="usp-col-good"><span class="usp-mark-good">✓</span>Micro-entrenamientos de <strong>3 minutos</strong></td>
+                </tr>
+                <tr>
+                  <td class="usp-col-dim">Práctica real</td>
+                  <td class="usp-col-bad"><span class="usp-mark-bad">✗</span>Bloquean la agenda; cero reflejo bajo estrés</td>
+                  <td class="usp-col-good"><span class="usp-mark-good">✓</span>Simulaciones inofensivas en <strong>bandeja real</strong></td>
+                </tr>
+                <tr>
+                  <td class="usp-col-dim">Puesta en marcha</td>
+                  <td class="usp-col-bad"><span class="usp-mark-bad">✗</span>Semanas de configuración compleja</td>
+                  <td class="usp-col-good"><span class="usp-mark-good">✓</span>Despliegue operativo en <strong>15 minutos</strong></td>
+                </tr>
+                <tr>
+                  <td class="usp-col-dim">Motivación</td>
+                  <td class="usp-col-bad"><span class="usp-mark-bad">✗</span>Obligación pasiva y castigo al fallo</td>
+                  <td class="usp-col-good"><span class="usp-mark-good">✓</span>Gamificación positiva (<strong>+50 XP</strong> al alertar)</td>
+                </tr>
+                <tr>
+                  <td class="usp-col-dim">Contexto</td>
+                  <td class="usp-col-bad"><span class="usp-mark-bad">✗</span>Plantillas genéricas en inglés o corporativas</td>
+                  <td class="usp-col-good"><span class="usp-mark-good">✓</span>Fraudes locales adaptados a <strong>pymes españolas</strong></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="slide-sources">
+              <strong>Fuentes:</strong> Análisis competitivo propio (KnowBe4, Proofpoint, formación clásica) · KnowBe4 Phishing by Industry Benchmarking Report 2025.
+            </div>
+          </div>
+          <div class="print-slide-footer">
+            <span>SENTINEL · SPRINT 3</span>
+            <span>SLIDE 05 / 08 · COMPETENCIA Y USP</span>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 6: LA SOLUCIÓN - DEMO MVP EN VIVO (2:15 - 4:15)
+             ================================================================ -->
+        <section class="slide" id="slide-6" data-idx="5" data-block="main" data-code="06 / 08"
+          data-title="La Solución: Demo MVP en vivo" data-slot="2:15 - 4:15 · Alberto narra + Nacho opera">
+          <div class="slide-inner">
+            <div class="slide-head">
+              <h2 class="slide-title">Demo MVP en vivo: del clic al <span class="text-cyan">Shock Room</span></h2>
+              <p class="slide-lead">Alberto narra el flujo del empleado y gerente mientras Nacho opera la plataforma real.</p>
+            </div>
+
+            <div class="demo-layout">
+              <div class="demo-steps">
+                <div class="demo-step-row">
+                  <div class="demo-step-num tabular">1</div>
+                  <div>
+                    <div class="demo-step-title">Correo trampa en bandeja habitual</div>
+                    <div class="demo-step-desc">Factura urgente adaptada a pymes españolas en horario real de trabajo.</div>
+                  </div>
+                </div>
+
+                <div class="demo-step-row is-shock">
+                  <div class="demo-step-num tabular">2</div>
+                  <div>
+                    <div class="demo-step-title">Clic o reporte inmediato (&lt; 5 s)</div>
+                    <div class="demo-step-desc">Si cae, abre el Shock Room con las 3 pistas clave sin sanción; si reporta, suma +50 XP.</div>
+                  </div>
+                </div>
+
+                <div class="demo-step-row is-win">
+                  <div class="demo-step-num tabular">3</div>
+                  <div>
+                    <div class="demo-step-title">Panel general de control</div>
+                    <div class="demo-step-desc">El responsable visualiza las caídas bajando a menos del 10% en tiempo real.</div>
+                  </div>
+                </div>
+
+                <div class="pending-box" data-pending="demo-capturas"
+                  data-pending-slide="Slide 6 · Demo MVP"
+                  data-pending-summary="Capturas reales del Shock Room / bandeja y enlace al vídeo Plan B (2 min)">
+                  <span class="pending-badge">⚠ PENDIENTE · FALTA TU INFORMACIÓN</span>
+                  <div class="pending-title">Capturas actualizadas del MVP + Enlace vídeo Plan B (2 min)</div>
+                  <div class="pending-hint">Pásanos capturas reales de la bandeja y del Shock Room en sentinel-proyecto.vercel.app y el enlace del vídeo de respaldo por si falla el directo.</div>
+                </div>
+              </div>
+
+              <div class="demo-preview-col">
+                <div class="browser-frame">
+                  <div class="browser-bar">
+                    <div class="browser-dots" aria-hidden="true">
+                      <span></span><span></span><span></span>
+                    </div>
+                    <span class="browser-url">sentinel-proyecto.vercel.app</span>
+                    <a href="https://sentinel-proyecto.vercel.app" target="_blank" rel="noopener noreferrer"
+                      class="browser-open-btn">Abrir Demo ↗</a>
+                  </div>
+                  <img src="../assets/img/sentinelMVP.png" alt="Vista previa de la WebApp Sentinel MVP"
+                    class="browser-shot">
+                </div>
+              </div>
+            </div>
+
+            <div class="slide-sources">
+              <strong>Referencia métrica &lt; 10%:</strong> KnowBe4 Phishing by Industry Benchmarking Report 2025 (reducción de tasa de clics con entrenamiento continuo).
+            </div>
+          </div>
+          <div class="print-slide-footer">
+            <span>SENTINEL · SPRINT 3</span>
+            <span>SLIDE 06 / 08 · DEMO MVP EN VIVO</span>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 7: LA PRUEBA - VALIDACIÓN CON CLIENTES REALES (4:15 - 5:30)
+             ================================================================ -->
+        <section class="slide" id="slide-7" data-idx="6" data-block="main" data-code="07 / 08"
+          data-title="Validación con Clientes Reales" data-slot="4:15 - 5:30 · Alberto">
+          <div class="slide-inner">
+            <div class="slide-head">
+              <h2 class="slide-title">Validación real fuera del aula</h2>
+              <p class="slide-lead">Contrastado en entrevistas de 10 minutos con responsables y gerentes de pymes reales.</p>
+            </div>
+
+            <div class="validation-layout">
+              <div class="validation-metrics-row">
+                <div class="pending-box" data-pending="validacion-metricas"
+                  data-pending-slide="Slide 7 · Validación"
+                  data-pending-summary="Datos agregados de validación (nº entrevistas, % interés, feedback de saturación)">
+                  <span class="pending-badge">⚠ PENDIENTE</span>
+                  <div class="pending-title">Métricas agregadas</div>
+                  <div class="pending-hint">Nº total de entrevistados, % de aceptación del Shock Room y dato clave de frecuencia.</div>
+                </div>
+
+                <div class="pending-box" data-pending="validacion-aprendizaje"
+                  data-pending-slide="Slide 7 · Validación"
+                  data-pending-summary="Aprendizaje principal sobre no saturar a los empleados">
+                  <span class="pending-badge">⚠ PENDIENTE</span>
+                  <div class="pending-title">Aprendizaje clave</div>
+                  <div class="pending-hint">Insight real obtenido sobre carga de trabajo y ritmo de simulacros para no saturar.</div>
+                </div>
+
+                <div class="pending-box" data-pending="validacion-captura"
+                  data-pending-slide="Slide 7 · Validación"
+                  data-pending-summary="Captura de correo o WhatsApp de confirmación con cliente real">
+                  <span class="pending-badge">⚠ PENDIENTE</span>
+                  <div class="pending-title">Evidencia visual</div>
+                  <div class="pending-hint">Captura de mensaje, correo o foto de reunión con los clientes externos.</div>
+                </div>
+              </div>
+
+              <div class="validation-cards-row">
+                <div class="pending-box" data-pending="validacion-cliente-1"
+                  data-pending-slide="Slide 7 · Validación"
+                  data-pending-summary="Cliente Real #1: nombre/cargo, empresa y cita literal">
+                  <span class="pending-badge">⚠ PENDIENTE · CLIENTE REAL #1</span>
+                  <div class="pending-title">Nombre, cargo y sector de la pyme #1</div>
+                  <div class="pending-hint">Falta cita textual corta de la entrevista de 10 min y su reacción ante la demo de Sentinel.</div>
+                </div>
+
+                <div class="pending-box" data-pending="validacion-cliente-2"
+                  data-pending-slide="Slide 7 · Validación"
+                  data-pending-summary="Cliente Real #2: nombre/cargo, empresa y cita literal">
+                  <span class="pending-badge">⚠ PENDIENTE · CLIENTE REAL #2</span>
+                  <div class="pending-title">Nombre, cargo y sector de la pyme #2</div>
+                  <div class="pending-hint">Falta cita textual corta del segundo entrevistado y su principal objeción o validación.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="print-slide-footer">
+            <span>SENTINEL · SPRINT 3</span>
+            <span>SLIDE 07 / 08 · VALIDACIÓN CON CLIENTES REALES</span>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 8: CIERRE Y PRÓXIMOS PASOS (5:30 - 6:15)
+             ================================================================ -->
+        <section class="slide" id="slide-8" data-idx="7" data-block="main" data-code="08 / 08"
+          data-title="Cierre y Próximos Pasos" data-slot="5:30 - 6:15 · Nacho &amp; Alberto">
+          <div class="slide-inner">
+            <div class="slide-head">
+              <h2 class="slide-title">Próximo nivel: <span class="text-cyan">automatización total</span> en Sprint 4</h2>
+              <p class="slide-lead">Evolución desde el MVP funcional hacia el despliegue continuo sin fricción.</p>
+            </div>
+
+            <div class="roadmap-row">
+              <article class="roadmap-node">
+                <span class="roadmap-phase">HITO 1 · INTEGRACIÓN</span>
+                <h3 class="roadmap-title">API Microsoft 365 y Google Workspace</h3>
+                <p class="roadmap-desc">Entrega directa de simulacros en bandeja corporativa y botón nativo de reporte.</p>
+              </article>
+
+              <article class="roadmap-node is-ai">
+                <span class="roadmap-phase">HITO 2 · PERSONALIZACIÓN</span>
+                <h3 class="roadmap-title">Motor de IA contextual por puesto</h3>
+                <p class="roadmap-desc">Correos trampa adaptados dinámicamente a RRHH, finanzas, logística o gerencia.</p>
+              </article>
+
+              <article class="roadmap-node is-compliance">
+                <span class="roadmap-phase">HITO 3 · AUDITORÍA</span>
+                <h3 class="roadmap-title">Reportes automáticos RGPD y NIS2</h3>
+                <p class="roadmap-desc">Histórico de evolución de riesgo descargable en 1 clic para dirección y aseguradoras.</p>
+              </article>
+            </div>
+
+            <div class="pending-box" data-pending="aprendizajes-sprint3"
+              data-pending-slide="Slide 8 · Cierre"
+              data-pending-summary="Aprendizajes clave reales del equipo durante el Sprint 3">
+              <span class="pending-badge">⚠ PENDIENTE · FALTA TU INFORMACIÓN</span>
+              <div class="pending-title">Aprendizajes del equipo en Sprint 3</div>
+              <div class="pending-hint">Envíanos 2 o 3 conclusiones reales sobre lo aprendido en producto, validación con clientes o coordinación durante este sprint.</div>
+            </div>
+
+            <div class="closing-banner">
+              <div>
+                <div class="closing-quote">«Sentinel: no formamos empleados; entrenamos instintos»</div>
+                <div class="text-cyan" style="font-weight:700; margin-top:0.25rem;">🌐 sentinel-proyecto.vercel.app · ¿Preguntas?</div>
+              </div>
+              <div class="closing-actions">
+                <button type="button" class="btn-annex-jump" id="btn-jump-annex">
+                  ABRIR ANEXO Q&amp;A ▶
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="print-slide-footer">
+            <span>SENTINEL · SPRINT 3</span>
+            <span>SLIDE 08 / 08 · CIERRE Y PRÓXIMOS PASOS</span>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             ANEXO A1 (SLIDE 9): OBJETIVO DEL SPRINT 3
+             ================================================================ -->
+        <section class="slide" id="slide-9" data-idx="8" data-block="annex" data-code="ANEXO A1"
+          data-title="Anexo A1: Objetivo del Sprint 3" data-slot="ANEXO Q&amp;A · Respaldo">
+          <div class="slide-inner">
+            <div class="slide-head">
+              <h2 class="slide-title">Anexo A1: Objetivo del Sprint 3 y cumplimiento</h2>
+              <p class="slide-lead">Estado de entrega del front-end funcional, vídeo conceptual y despliegue público.</p>
+            </div>
+
+            <div class="annex-grid-3">
+              <article class="annex-card">
+                <h3>Front-end funcional (MVP)</h3>
+                <p>Interfaz interactiva desplegada online en Vercel con flujo de simulación y Shock Room.</p>
+                <div class="status-meter-track"><div class="status-meter-fill" style="width: 100%;"></div></div>
+                <span class="pending-inline">⚠ Confirmar % exacto</span>
+              </article>
+
+              <article class="annex-card">
+                <h3>Vídeo conceptual (1 min)</h3>
+                <p>Narrativa de usuario centrada en el problema de la pyme sin explicar botones.</p>
+                <div class="status-meter-track"><div class="status-meter-fill" style="width: 75%; background: var(--gold-bright);"></div></div>
+                <span class="pending-inline">⚠ Falta enlace final</span>
+              </article>
+
+              <article class="annex-card">
+                <h3>Despliegue público web</h3>
+                <p>Accesible en <strong>sentinel-proyecto.vercel.app</strong> y enlazado desde el selector arcade.</p>
+                <div class="status-meter-track"><div class="status-meter-fill" style="width: 100%;"></div></div>
+                <strong class="text-green">✓ Operativo online</strong>
+              </article>
+            </div>
+
+            <div class="pending-box" data-pending="objetivo-sprint3"
+              data-pending-slide="Anexo A1 · Objetivo Sprint 3"
+              data-pending-summary="Grado de cumplimiento exacto (%), tareas cerradas y tareas movidas">
+              <span class="pending-badge">⚠ PENDIENTE · FALTA TU INFORMACIÓN</span>
+              <div class="pending-title">Métrica exacta de cumplimiento del Sprint 3</div>
+              <div class="pending-hint">Confírmanos el porcentaje de tareas completadas del backlog de Sprint 3 (ej. 18/20 historias) y qué quedó pendiente si algo se pospuso.</div>
+            </div>
+          </div>
+          <div class="print-slide-footer">
+            <span>SENTINEL · ANEXO Q&amp;A</span>
+            <span>ANEXO A1 · OBJETIVO SPRINT 3</span>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             ANEXO A2 (SLIDE 10): BLOQUEOS E IMPEDIMENTOS
+             ================================================================ -->
+        <section class="slide" id="slide-10" data-idx="9" data-block="annex" data-code="ANEXO A2"
+          data-title="Anexo A2: Bloqueos e Impedimentos" data-slot="ANEXO Q&amp;A · Respaldo">
+          <div class="slide-inner">
+            <div class="slide-head">
+              <h2 class="slide-title">Anexo A2: Bloqueos e impedimentos del sprint</h2>
+              <p class="slide-lead">Dificultades técnicas y de coordinación afrontadas y cómo se resolvieron.</p>
+            </div>
+
+            <div class="pending-box" data-pending="bloqueos-sprint3"
+              data-pending-slide="Anexo A2 · Bloqueos e Impedimentos"
+              data-pending-summary="Lista de bloqueos técnicos, de entrevistas y de coordinación + solución aplicada">
+              <span class="pending-badge">⚠ PENDIENTE · FALTA TU INFORMACIÓN</span>
+              <div class="pending-title">Tabla de Bloqueos Técnicos y de Equipo (Problema → Solución)</div>
+              <div class="pending-hint">Envíanos los impedimentos reales del Sprint 3: por ejemplo, bugs de despliegue en Vercel, captura de clientes para entrevistas, disponibilidad de horarios o integración del vídeo, junto con cómo lo desbloqueasteis.</div>
+            </div>
+
+            <div class="annex-grid-2">
+              <article class="annex-card">
+                <h3 class="text-cyan">Bloqueos técnicos</h3>
+                <p class="text-muted">Espacio listo para detallar incidencias de código, APIs, despliegue o diseño UI y su resolución.</p>
+              </article>
+              <article class="annex-card">
+                <h3 class="text-gold">Bloqueos de equipo y validación</h3>
+                <p class="text-muted">Espacio listo para detallar agenda de entrevistas externas, reparto de carga y sincronización.</p>
+              </article>
+            </div>
+          </div>
+          <div class="print-slide-footer">
+            <span>SENTINEL · ANEXO Q&amp;A</span>
+            <span>ANEXO A2 · BLOQUEOS E IMPEDIMENTOS</span>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             ANEXO A3 (SLIDE 11): START, STOP & CONTINUE INDIVIDUAL
+             ================================================================ -->
+        <section class="slide" id="slide-11" data-idx="10" data-block="annex" data-code="ANEXO A3"
+          data-title="Anexo A3: Start, Stop &amp; Continue Individual" data-slot="ANEXO Q&amp;A · Respaldo">
+          <div class="slide-inner">
+            <div class="slide-head">
+              <h2 class="slide-title">Anexo A3: Start, Stop &amp; Continue individual</h2>
+              <p class="slide-lead">Compromiso actualizado de los 6 integrantes tras la retrospectiva del Sprint 3.</p>
+            </div>
+
+            <div class="pending-box" data-pending="ssc-individual"
+              data-pending-slide="Anexo A3 · SSC Individual"
+              data-pending-summary="Qué empieza (Start), deja (Stop) y mantiene (Continue) cada uno de los 6 miembros">
+              <span class="pending-badge">⚠ PENDIENTE · FALTA COMPROMISO DE LOS 6 MIEMBROS</span>
+              <div class="pending-hint">Envíanos el Start / Stop / Continue personal de Iván, Nicolás, Nacho, Mario, Miguel y Alberto para rellenar cada celda.</div>
+            </div>
+
+            <table class="ssc-table">
+              <thead>
+                <tr>
+                  <th>Miembro</th>
+                  <th class="text-green">START (Empezar)</th>
+                  <th class="text-danger">STOP (Dejar)</th>
+                  <th class="text-cyan">CONTINUE (Mantener)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="ssc-member-cell"><img src="../assets/avatars/avatar_ivan_full.png" alt="Iván" class="ssc-mini-avatar">Iván (PO)</td>
+                  <td><span class="pending-inline">⚠ Pendiente</span></td>
+                  <td><span class="pending-inline">⚠ Pendiente</span></td>
+                  <td><span class="pending-inline">⚠ Pendiente</span></td>
+                </tr>
+                <tr>
+                  <td class="ssc-member-cell"><img src="../assets/avatars/avatar_nico_full.png" alt="Nicolás" class="ssc-mini-avatar">Nicolás (SM)</td>
+                  <td><span class="pending-inline">⚠ Pendiente</span></td>
+                  <td><span class="pending-inline">⚠ Pendiente</span></td>
+                  <td><span class="pending-inline">⚠ Pendiente</span></td>
+                </tr>
+                <tr>
+                  <td class="ssc-member-cell"><img src="../assets/avatars/avatar_nacho_full.png" alt="Nacho" class="ssc-mini-avatar">Nacho (Dev)</td>
+                  <td><span class="pending-inline">⚠ Pendiente</span></td>
+                  <td><span class="pending-inline">⚠ Pendiente</span></td>
+                  <td><span class="pending-inline">⚠ Pendiente</span></td>
+                </tr>
+                <tr>
+                  <td class="ssc-member-cell"><img src="../assets/avatars/avatar_mario_full.png" alt="Mario" class="ssc-mini-avatar">Mario (QA)</td>
+                  <td><span class="pending-inline">⚠ Pendiente</span></td>
+                  <td><span class="pending-inline">⚠ Pendiente</span></td>
+                  <td><span class="pending-inline">⚠ Pendiente</span></td>
+                </tr>
+                <tr>
+                  <td class="ssc-member-cell"><img src="../assets/avatars/avatar_miguel_full.png" alt="Miguel" class="ssc-mini-avatar">Miguel (Dev)</td>
+                  <td><span class="pending-inline">⚠ Pendiente</span></td>
+                  <td><span class="pending-inline">⚠ Pendiente</span></td>
+                  <td><span class="pending-inline">⚠ Pendiente</span></td>
+                </tr>
+                <tr>
+                  <td class="ssc-member-cell"><img src="../assets/avatars/avatar_alberto_full.png" alt="Alberto" class="ssc-mini-avatar">Alberto (Dev)</td>
+                  <td><span class="pending-inline">⚠ Pendiente</span></td>
+                  <td><span class="pending-inline">⚠ Pendiente</span></td>
+                  <td><span class="pending-inline">⚠ Pendiente</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="print-slide-footer">
+            <span>SENTINEL · ANEXO Q&amp;A</span>
+            <span>ANEXO A3 · START, STOP &amp; CONTINUE INDIVIDUAL</span>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             ANEXO A4 (SLIDE 12): START, STOP & CONTINUE EQUIPO
+             ================================================================ -->
+        <section class="slide" id="slide-12" data-idx="11" data-block="annex" data-code="ANEXO A4"
+          data-title="Anexo A4: Start, Stop &amp; Continue Equipo" data-slot="ANEXO Q&amp;A · Respaldo">
+          <div class="slide-inner">
+            <div class="slide-head">
+              <h2 class="slide-title">Anexo A4: Start, Stop &amp; Continue del equipo</h2>
+              <p class="slide-lead">Dinámica organizativa grupal: reuniones, tablero Trello/Jira y comunicación.</p>
+            </div>
+
+            <div class="annex-grid-3">
+              <div class="pending-box" data-pending="ssc-equipo"
+                data-pending-slide="Anexo A4 · SSC Equipo"
+                data-pending-summary="Start, Stop y Continue de la dinámica grupal (reuniones, Trello/Jira, comunicación)">
+                <span class="pending-badge">⚠ PENDIENTE · START</span>
+                <div class="pending-title">Qué empezar como equipo</div>
+                <div class="pending-hint">Ej. dailies más breves, revisiones cruzadas antes de merge, tiempos límite de entrevistas.</div>
+              </div>
+
+              <div class="pending-box">
+                <span class="pending-badge">⚠ PENDIENTE · STOP</span>
+                <div class="pending-title">Qué dejar de hacer</div>
+                <div class="pending-hint">Ej. dejar tareas para última hora, tarjetas sin asignar en Jira/Trello o duplicar trabajo.</div>
+              </div>
+
+              <div class="pending-box">
+                <span class="pending-badge">⚠ PENDIENTE · CONTINUE</span>
+                <div class="pending-title">Qué seguir haciendo</div>
+                <div class="pending-hint">Ej. ritmo de commits, pruebas compartidas, cohesión entre frontend y backend.</div>
+              </div>
+            </div>
+          </div>
+          <div class="print-slide-footer">
+            <span>SENTINEL · ANEXO Q&amp;A</span>
+            <span>ANEXO A4 · START, STOP &amp; CONTINUE EQUIPO</span>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             ANEXO A5 (SLIDE 13): OBJETIVO TÉCNICO HIPOTÉTICO SPRINT 4
+             ================================================================ -->
+        <section class="slide" id="slide-13" data-idx="12" data-block="annex" data-code="ANEXO A5"
+          data-title="Anexo A5: Arquitectura Hipotética Sprint 4" data-slot="ANEXO Q&amp;A · Respaldo">
+          <div class="slide-inner">
+            <div class="slide-head">
+              <h2 class="slide-title">Anexo A5: Arquitectura técnica para Sprint 4</h2>
+              <p class="slide-lead">Evolución técnica del MVP hacia conector real de correo e IA contextual.</p>
+            </div>
+
+            <div class="annex-card">
+              <svg viewBox="0 0 920 205" style="width:100%; height:auto;" role="img"
+                aria-label="Diagrama de arquitectura Sprint 4: WebApp Vercel conectada a API Backend, Google Workspace/M365, Motor IA y Panel RGPD">
+                <!-- Caja 1: WebApp -->
+                <rect x="14" y="46" width="200" height="112" rx="10" fill="#101726" stroke="#00e5ff" stroke-width="2" />
+                <text x="114" y="82" fill="#00e5ff" font-size="16" font-weight="700" text-anchor="middle">WebApp Vercel</text>
+                <text x="114" y="108" fill="#cbd5e1" font-size="13" text-anchor="middle">Panel Gerente +</text>
+                <text x="114" y="128" fill="#cbd5e1" font-size="13" text-anchor="middle">Shock Room + XP</text>
+
+                <!-- Flecha 1 -->
+                <line x1="214" y1="102" x2="276" y2="102" stroke="#00e5ff" stroke-width="2.5" />
+                <polygon points="284,102 272,96 272,108" fill="#00e5ff" />
+
+                <!-- Caja 2: Backend API -->
+                <rect x="284" y="34" width="220" height="136" rx="10" fill="#162033" stroke="#00ff66" stroke-width="2.5" />
+                <text x="394" y="72" fill="#00ff66" font-size="16" font-weight="700" text-anchor="middle">API Core Sentinel</text>
+                <text x="394" y="98" fill="#cbd5e1" font-size="13" text-anchor="middle">Orquestador de campañas</text>
+                <text x="394" y="118" fill="#cbd5e1" font-size="13" text-anchor="middle">Telemetría en tiempo real</text>
+                <text x="394" y="138" fill="#cbd5e1" font-size="13" text-anchor="middle">Exportador RGPD / NIS2</text>
+
+                <!-- Flechas derecha -->
+                <line x1="504" y1="68" x2="574" y2="45" stroke="#ffbe0b" stroke-width="2" />
+                <line x1="504" y1="102" x2="574" y2="102" stroke="#a855f7" stroke-width="2" />
+                <line x1="504" y1="136" x2="574" y2="160" stroke="#00ff66" stroke-width="2" />
+
+                <!-- Caja 3A -->
+                <rect x="578" y="16" width="325" height="52" rx="8" fill="#101726" stroke="#ffbe0b" stroke-width="2" />
+                <text x="740" y="47" fill="#ffbe0b" font-size="15" font-weight="700" text-anchor="middle">Microsoft Graph / Gmail API (OAuth)</text>
+
+                <!-- Caja 3B -->
+                <rect x="578" y="77" width="325" height="52" rx="8" fill="#101726" stroke="#a855f7" stroke-width="2" />
+                <text x="740" y="108" fill="#a855f7" font-size="15" font-weight="700" text-anchor="middle">Motor IA Generativo (Plantillas por puesto)</text>
+
+                <!-- Caja 3C -->
+                <rect x="578" y="138" width="325" height="52" rx="8" fill="#101726" stroke="#00ff66" stroke-width="2" />
+                <text x="740" y="169" fill="#00ff66" font-size="15" font-weight="700" text-anchor="middle">Base de Datos + Audit Log Cifrado</text>
+              </svg>
+            </div>
+
+            <div class="pending-box" data-pending="stack-sprint4"
+              data-pending-slide="Anexo A5 · Sprint 4"
+              data-pending-summary="Confirmar stack técnico exacto del backend/BD elegido por Alberto y Miguel">
+              <span class="pending-badge">⚠ PENDIENTE · CONFIRMAR STACK</span>
+              <div class="pending-hint">Confírmanos el stack concreto usado/previsto (ej. Next.js, Node, Supabase/PostgreSQL, proveedor de envío SMTP) para dejar el diagrama técnico 100% alineado con vuestra WebApp.</div>
+            </div>
+          </div>
+          <div class="print-slide-footer">
+            <span>SENTINEL · ANEXO Q&amp;A</span>
+            <span>ANEXO A5 · ARQUITECTURA SPRINT 4</span>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             ANEXO A6 (SLIDE 14): HERRAMIENTAS DE IA UTILIZADAS
+             ================================================================ -->
+        <section class="slide" id="slide-14" data-idx="13" data-block="annex" data-code="ANEXO A6"
+          data-title="Anexo A6: Herramientas de IA Utilizadas" data-slot="ANEXO Q&amp;A · Respaldo">
+          <div class="slide-inner">
+            <div class="slide-head">
+              <h2 class="slide-title">Anexo A6: Herramientas de IA utilizadas</h2>
+              <p class="slide-lead">Trazabilidad transparente de qué IA se usó y en qué tarea concreta.</p>
+            </div>
+
+            <div class="pending-box" data-pending="herramientas-ia"
+              data-pending-slide="Anexo A6 · Herramientas de IA"
+              data-pending-summary="Listado explícito de qué IAs usó el equipo en código, maquetación, copys, gráficos/vídeo y simulación">
+              <span class="pending-badge">⚠ PENDIENTE · FALTA TU INFORMACIÓN</span>
+              <div class="pending-title">Confirmar qué modelos y herramientas utilizó el equipo</div>
+              <div class="pending-hint">Indícanos exactamente qué herramientas (ej. Gemini, ChatGPT, Claude, Cursor, Antigravity, Midjourney/Runway/ElevenLabs) usasteis para cada bloque de abajo.</div>
+            </div>
+
+            <div class="annex-grid-3">
+              <article class="annex-card">
+                <h3 class="text-cyan">Código y arquitectura</h3>
+                <p>Desarrollo de componentes web, lógica de simulación y esta presentación.<br><span class="pending-inline">⚠ Confirmar herramientas</span></p>
+              </article>
+              <article class="annex-card">
+                <h3 class="text-gold">Maquetación, gráficos y vídeo</h3>
+                <p>Diseño visual, retratos, sprites pixel-art y generación/locución de vídeo.<br><span class="pending-inline">⚠ Confirmar herramientas</span></p>
+              </article>
+              <article class="annex-card">
+                <h3 class="text-green">Copys y escenarios</h3>
+                <p>Redacción de correos trampa realistas en español y síntesis de entrevistas.<br><span class="pending-inline">⚠ Confirmar herramientas</span></p>
+              </article>
+            </div>
+          </div>
+          <div class="print-slide-footer">
+            <span>SENTINEL · ANEXO Q&amp;A</span>
+            <span>ANEXO A6 · HERRAMIENTAS DE IA</span>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             ANEXO A7 (SLIDE 15): FICHA ENTREVISTA #1 (MARCO CPS)
+             ================================================================ -->
+        <section class="slide" id="slide-15" data-idx="14" data-block="annex" data-code="ANEXO A7"
+          data-title="Anexo A7: Ficha Entrevista #1 (CPS)" data-slot="ANEXO Q&amp;A · Respaldo">
+          <div class="slide-inner">
+            <div class="slide-head">
+              <h2 class="slide-title">Anexo A7: Entrevista cliente real #1 (CPS)</h2>
+              <p class="slide-lead">Estructura completa de los 5 bloques del marco Customer Problem Statement.</p>
+            </div>
+
+            <div class="cps-grid" data-pending="entrevista-1"
+              data-pending-slide="Anexo A7 · Entrevista #1"
+              data-pending-summary="Ficha CPS completa del cliente potencial externo #1 (5 bloques)">
+              <div class="pending-box">
+                <span class="pending-badge">⚠ PENDIENTE · 1. PERFIL DEL CLIENTE</span>
+                <div class="pending-hint">Cargo, nombre/iniciales, sector, tamaño de empresa (nº empleados) y contexto organizativo.</div>
+              </div>
+              <div class="pending-box">
+                <span class="pending-badge">⚠ PENDIENTE · 2. NECESIDADES</span>
+                <div class="pending-hint">Tareas que realiza hoy para concienciar a su plantilla y gestionar el riesgo de phishing.</div>
+              </div>
+              <div class="pending-box">
+                <span class="pending-badge">⚠ PENDIENTE · 3. PROBLEMAS</span>
+                <div class="pending-hint">Obstáculos actuales: falta de tiempo, desinterés de empleados, costes o presión normativa.</div>
+              </div>
+              <div class="pending-box">
+                <span class="pending-badge">⚠ PENDIENTE · 4. ALTERNATIVAS ACTUALES</span>
+                <div class="pending-hint">Cursos tradicionales en vídeo, charlas esporádicas, proveedor externo o ninguna medida.</div>
+              </div>
+              <div class="pending-box is-wide">
+                <span class="pending-badge">⚠ PENDIENTE · 5. VALIDACIÓN DE LA SOLUCIÓN PROPUESTA</span>
+                <div class="pending-hint">Reacción exacta ante el modelo Sentinel (micro-formación de 3 min, Shock Room en caliente y panel en tiempo real) + cita literal.</div>
+              </div>
+            </div>
+          </div>
+          <div class="print-slide-footer">
+            <span>SENTINEL · ANEXO Q&amp;A</span>
+            <span>ANEXO A7 · FICHA ENTREVISTA #1 (CPS)</span>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             ANEXO A8 (SLIDE 16): FICHA ENTREVISTA #2 (MARCO CPS)
+             ================================================================ -->
+        <section class="slide" id="slide-16" data-idx="15" data-block="annex" data-code="ANEXO A8"
+          data-title="Anexo A8: Ficha Entrevista #2 (CPS)" data-slot="ANEXO Q&amp;A · Respaldo">
+          <div class="slide-inner">
+            <div class="slide-head">
+              <h2 class="slide-title">Anexo A8: Entrevista cliente real #2 (CPS)</h2>
+              <p class="slide-lead">Estructura completa de los 5 bloques del segundo entrevistado externo.</p>
+            </div>
+
+            <div class="cps-grid" data-pending="entrevista-2"
+              data-pending-slide="Anexo A8 · Entrevista #2"
+              data-pending-summary="Ficha CPS completa del cliente potencial externo #2 (5 bloques)">
+              <div class="pending-box">
+                <span class="pending-badge">⚠ PENDIENTE · 1. PERFIL DEL CLIENTE</span>
+                <div class="pending-hint">Cargo, nombre/iniciales, sector, tamaño de empresa (nº empleados) y contexto organizativo.</div>
+              </div>
+              <div class="pending-box">
+                <span class="pending-badge">⚠ PENDIENTE · 2. NECESIDADES</span>
+                <div class="pending-hint">Tareas que realiza hoy para concienciar a su plantilla y gestionar el riesgo de phishing.</div>
+              </div>
+              <div class="pending-box">
+                <span class="pending-badge">⚠ PENDIENTE · 3. PROBLEMAS</span>
+                <div class="pending-hint">Obstáculos actuales: falta de tiempo, desinterés de empleados, costes o presión normativa.</div>
+              </div>
+              <div class="pending-box">
+                <span class="pending-badge">⚠ PENDIENTE · 4. ALTERNATIVAS ACTUALES</span>
+                <div class="pending-hint">Cursos tradicionales en vídeo, charlas esporádicas, proveedor externo o ninguna medida.</div>
+              </div>
+              <div class="pending-box is-wide">
+                <span class="pending-badge">⚠ PENDIENTE · 5. VALIDACIÓN DE LA SOLUCIÓN PROPUESTA</span>
+                <div class="pending-hint">Reacción exacta ante el modelo Sentinel (micro-formación de 3 min, Shock Room en caliente y panel en tiempo real) + cita literal.</div>
+              </div>
+            </div>
+          </div>
+          <div class="print-slide-footer">
+            <span>SENTINEL · ANEXO Q&amp;A</span>
+            <span>ANEXO A8 · FICHA ENTREVISTA #2 (CPS)</span>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             ANEXO A9 (SLIDE 17): FUENTES Y REFERENCIAS OFICIALES
+             ================================================================ -->
+        <section class="slide" id="slide-17" data-idx="16" data-block="annex" data-code="ANEXO A9"
+          data-title="Anexo A9: Fuentes y Referencias Oficiales" data-slot="ANEXO Q&amp;A · Respaldo">
+          <div class="slide-inner">
+            <div class="slide-head">
+              <h2 class="slide-title">Anexo A9: Fuentes y referencias oficiales</h2>
+              <p class="slide-lead">Respaldo documental verificable de cada estadística y marco normativo citado.</p>
+            </div>
+
+            <div class="sources-grid">
+              <article class="source-card">
+                <div class="source-card-title">Verizon Data Breach Investigations Report (DBIR) 2025</div>
+                <p class="source-card-stat">60% de las brechas implican el factor humano; tiempo mediano de clic &lt; 60 s y ~20% (1 de cada 5) reporta a IT.</p>
+                <a href="https://verizon.com/dbir" target="_blank" rel="noopener noreferrer" class="source-link">https://verizon.com/dbir ↗</a>
+              </article>
+
+              <article class="source-card">
+                <div class="source-card-title">KnowBe4 Phishing Benchmarking Report 2025</div>
+                <p class="source-card-stat">33,1% tasa base de clics en phishing sin formación continua y reducción por debajo del 10% tras entrenar.</p>
+                <a href="https://www.knowbe4.com/phishing-benchmarking-analysis-center" target="_blank" rel="noopener noreferrer" class="source-link">https://www.knowbe4.com/phishing-benchmarking-analysis-center ↗</a>
+              </article>
+
+              <article class="source-card">
+                <div class="source-card-title">INCIBE · Balance de Ciberseguridad 2025</div>
+                <p class="source-card-stat">122.223 incidentes gestionados en España (+26% interanual), 25.133 casos de phishing y 45.445 de fraude online.</p>
+                <a href="https://www.incibe.es" target="_blank" rel="noopener noreferrer" class="source-link">https://www.incibe.es ↗</a>
+              </article>
+
+              <article class="source-card">
+                <div class="source-card-title">IBM Security / Ponemon · Cost of a Data Breach</div>
+                <p class="source-card-stat">Ciclo medio de ~254 días para identificar y contener intrusiones originadas por ingeniería social / phishing.</p>
+                <a href="https://www.ibm.com/security/data-breach" target="_blank" rel="noopener noreferrer" class="source-link">https://www.ibm.com/security/data-breach ↗</a>
+              </article>
+
+              <article class="source-card">
+                <div class="source-card-title">ITGlobal &amp; INCIBE · Impacto económico en pymes</div>
+                <p class="source-card-stat">Rango estimado de 35.000 € a 80.000 € por ataque exitoso (parada operativa, transferencias y recuperación).</p>
+                <a href="https://www.incibe.es" target="_blank" rel="noopener noreferrer" class="source-link">https://www.incibe.es ↗</a>
+              </article>
+
+              <article class="source-card">
+                <div class="source-card-title">Normativa Europea: Directiva NIS2 y RGPD</div>
+                <p class="source-card-stat">Directiva (UE) 2022/2555 y Reglamento (UE) 2016/679 sobre formación en ciberseguridad y gestión de riesgos.</p>
+                <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32022L2555" target="_blank" rel="noopener noreferrer" class="source-link">https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32022L2555 ↗</a>
+                <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32016R0679" target="_blank" rel="noopener noreferrer" class="source-link">https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32016R0679 ↗</a>
+              </article>
+            </div>
+          </div>
+          <div class="print-slide-footer">
+            <span>SENTINEL · ANEXO Q&amp;A</span>
+            <span>ANEXO A9 · FUENTES Y REFERENCIAS OFICIALES</span>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             ANEXO A10 (SLIDE 18): CHECKLIST 5 ENTREGABLES BLACKBOARD
+             ================================================================ -->
+        <section class="slide" id="slide-18" data-idx="17" data-block="annex" data-code="ANEXO A10"
+          data-title="Anexo A10: Checklist BlackBoard" data-slot="ANEXO Q&amp;A · Respaldo">
+          <div class="slide-inner">
+            <div class="slide-head">
+              <h2 class="slide-title">Anexo A10: Checklist entregables BlackBoard</h2>
+              <p class="slide-lead">Estado de los 5 entregables obligatorios del Sprint 3.</p>
+            </div>
+
+            <article class="annex-card">
+              <h3>Checklist 5 entregables BlackBoard</h3>
+              <ul class="checklist-list">
+                <li class="checklist-item is-done">
+                  <span>1. Presentación + Anexo (PDF 16:9)</span>
+                  <strong class="text-green">✓ Exportable (botón PDF)</strong>
+                </li>
+                <li class="checklist-item" data-pending="enlaces-videos"
+                  data-pending-slide="Anexo A10 · Checklist BlackBoard"
+                  data-pending-summary="Enlaces a los 3 vídeos: defensa en clase, vídeo conceptual 1 min y Demo Plan B 2 min">
+                  <span>2. Enlace vídeo grabado en clase</span>
+                  <span class="pending-inline">⚠ Falta enlace</span>
+                </li>
+                <li class="checklist-item">
+                  <span>3. Enlace vídeo conceptual (1 min)</span>
+                  <span class="pending-inline">⚠ Falta enlace</span>
+                </li>
+                <li class="checklist-item">
+                  <span>4. Enlace vídeo Demo MVP Plan B (2 min)</span>
+                  <span class="pending-inline">⚠ Falta enlace</span>
+                </li>
+                <li class="checklist-item is-done">
+                  <span>5. WebApp desplegada online</span>
+                  <a href="https://sentinel-proyecto.vercel.app" target="_blank" rel="noopener noreferrer"
+                    class="text-cyan" style="font-weight:700;">✓ sentinel-proyecto.vercel.app</a>
+                </li>
+              </ul>
+            </article>
+          </div>
+          <div class="print-slide-footer">
+            <span>SENTINEL · ANEXO Q&amp;A</span>
+            <span>ANEXO A10 · CHECKLIST BLACKBOARD</span>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- ====================================================================
+         HUD INFERIOR
+         ==================================================================== -->
+    <footer class="hud-bottom">
+      <div class="hp-container">
+        <span class="hp-label">SHIELD</span>
+        <div class="hp-meter" id="hp-bar" title="Progreso de diapositivas (Azul: Principal · Dorado: Anexo)"></div>
+      </div>
+
+      <nav class="hud-nav-buttons" aria-label="Controles de navegación">
+        <button type="button" id="btn-prev" class="btn-arcade-nav" title="Anterior (←)">◀ PREV</button>
+        <button type="button" id="btn-stage-select" class="btn-arcade-nav" title="Mapa de diapositivas (S)">MAPA</button>
+        <button type="button" id="btn-next" class="btn-arcade-nav" title="Siguiente (→ / Espacio)">NEXT ▶</button>
+        <button type="button" id="btn-toggle-annex" class="btn-arcade-nav is-annex" title="Ir al Anexo Q&amp;A (A)">ANEXO</button>
+      </nav>
+
+      <div class="hud-controls-right">
+        <button type="button" id="btn-toggle-sound" class="btn-hud-icon" title="Sonido arcade (M)">🔊 AUDIO</button>
+        <button type="button" id="btn-toggle-crt" class="btn-hud-icon" title="Filtro CRT (T)">📺 CRT</button>
+        <button type="button" id="btn-toggle-speakers" class="btn-hud-icon active" title="Mostrar/ocultar ponentes (H)">👾 PONENTES</button>
+        <a href="../index.html" class="btn-hud-icon" title="Volver al Selector Arcade">🕹️ ARCADE</a>
+        <button type="button" id="btn-toggle-fullscreen" class="btn-hud-icon" title="Pantalla completa (F)">⛶ FULL</button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ====================================================================
+       PONENTES ARCADE VIRTUALES: NACHO (1P) Y ALBERTO (2P)
+       ==================================================================== -->
+  <aside id="speakers-arcade-layer" aria-label="Ponentes virtuales: Nacho y Alberto">
+    <div id="speaker-p1" class="sprite-speaker-container left hidden"
+      title="1P Nacho · Clic o tecla C para alternar turno">
+      <div class="sprite-speaker-badge" id="badge-p1">1P NACHO</div>
+      <canvas id="canvas-p1" class="sprite-speaker-canvas"></canvas>
+    </div>
+
+    <div id="speaker-p2" class="sprite-speaker-container right hidden"
+      title="2P Alberto · Clic o tecla C para alternar turno">
+      <div class="sprite-speaker-badge" id="badge-p2">2P ALBERTO</div>
+      <canvas id="canvas-p2" class="sprite-speaker-canvas"></canvas>
+    </div>
+  </aside>
+
+  <!-- ====================================================================
+       MODAL: MAPA DE DIAPOSITIVAS (S)
+       ==================================================================== -->
+  <div id="stage-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="stage-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div class="modal-title" id="stage-modal-title">MAPA DE DIAPOSITIVAS · SPRINT 3</div>
+        <button type="button" id="stage-modal-close" class="modal-close">ESC [X]</button>
+      </div>
+
+      <div>
+        <div class="modal-section-label">Presentación Principal (8 diapositivas · Defensa 7 minutos)</div>
+        <div class="stage-grid" id="stage-grid-main"></div>
+      </div>
+
+      <div>
+        <div class="modal-section-label">Anexo Q&amp;A (10 diapositivas · Turno de preguntas)</div>
+        <div class="stage-grid" id="stage-grid-annex"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL: LISTA DE SECCIONES PENDIENTES (P)
+       ==================================================================== -->
+  <div id="pending-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pending-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div class="modal-title" id="pending-modal-title">INFORMACIÓN PENDIENTE DE COMPLETAR</div>
+        <button type="button" id="pending-modal-close" class="modal-close">ESC [X]</button>
+      </div>
+      <p class="text-soft" style="font-size:0.95rem;">
+        Estas secciones están marcadas visualmente para que puedas enviarnos los datos que faltan. Haz clic en cualquiera para ir directo a su diapositiva.
+      </p>
+      <div class="pending-list" id="pending-list-container"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

@@ -785,22 +785,21 @@
           </span>
         </a>
 
-        <!-- LVL 03: Zona Volcánica / Fuego - Bloqueado -->
+        <!-- LVL 03: Zona Volcánica / Fuego - Presentación Sprint 3 -->
         <a
-          href="#"
-          class="map-level-node is-locked"
+          href="Sprint3/index.html"
+          class="map-level-node"
           id="node-lvl-2"
           data-level="2"
-          data-locked="true"
           data-active="false"
           style="left: 63%; top: 64%;"
-          aria-label="LVL 03: Bloqueado. Próximamente."
+          aria-label="LVL 03: Presentación Sprint 3"
         >
           <span class="node-cursor-arrow" aria-hidden="true">▼</span>
           <span class="node-pedestal-ring" aria-hidden="true"></span>
           <span class="node-label-plate">
-            <span class="node-lvl-code">🔒 LVL 03</span>
-            <span class="node-lvl-name">BLOQUEADO</span>
+            <span class="node-lvl-code">LVL 03</span>
+            <span class="node-lvl-name">SPRINT 3</span>
           </span>
         </a>
 
@@ -1104,14 +1103,14 @@
         {
           id: 2,
           code: 'LVL 03',
-          name: 'BLOQUEADO',
-          title: '🔒 LVL 03 · [BLOQUEADO]',
-          desc: 'Zona Volcánica · Nivel bloqueado. Próximamente en el siguiente Sprint',
-          href: '#',
-          cover: 'assets/covers/cover_sprint2.jpg',
+          name: 'SPRINT 3',
+          title: 'LVL 03 · PRESENTACIÓN SPRINT 3',
+          desc: 'Zona Volcánica · Defensa 7 min, Demo MVP, Validación y Anexo',
+          href: 'Sprint3/index.html',
+          cover: 'assets/covers/cover_sprint3.png',
           mapX: 403,
           mapY: 256,
-          locked: true
+          locked: false
         },
         {
           id: 3,
@@ -1222,14 +1221,14 @@
         const clamped = Math.max(0, Math.min(LEVELS.length - 1, newIdx));
         const lvl = LEVELS[clamped];
 
-        // EL MUÑECO TIENE PROHIBIDO IR A LOS NIVELES BLOQUEADOS (LVL 03 Y LVL 04)
+        // EL MUÑECO TIENE PROHIBIDO IR AL NIVEL BLOQUEADO (LVL 04)
         if (lvl.locked) {
           // Si el jugador intenta ir a una zona bloqueada:
-          // Si el muñeco estaba en LVL 01, avanza solo hasta LVL 02 (el punto máximo permitido)
-          if (heroIsland !== 1) {
+          // Avanza solo hasta LVL 03 (el punto máximo permitido)
+          if (heroIsland !== 2) {
             hero.facing = 1;
-            hero.waypoints = buildWaypoints(heroIsland, 1);
-            heroIsland = 1;
+            hero.waypoints = buildWaypoints(heroIsland, 2);
+            heroIsland = 2;
           }
           // El muñeco mira hacia la barrera, recibe un impacto/retroceso y muestra bocadillo de bloqueo
           hero.facing = 1;
@@ -1722,11 +1721,8 @@
         // Isla 4: Castillo Final Sentinel (Arriba-Derecha)
         drawIslandBase(531, 138, 78, 40, '#10b981', '#047857', '#334155', 'rgba(186, 230, 253, 0.35)');
 
-        // Penumbra / velo sobre biomas bloqueados (LVL 03 y LVL 04)
+        // Penumbra / velo sobre bioma bloqueado (LVL 04)
         ctx.fillStyle = 'rgba(15, 23, 42, 0.32)';
-        ctx.beginPath();
-        ctx.ellipse(403, 252, 74, 38, 0, 0, Math.PI * 2);
-        ctx.fill();
         ctx.beginPath();
         ctx.ellipse(531, 138, 76, 39, 0, 0, Math.PI * 2);
         ctx.fill();
@@ -1734,15 +1730,15 @@
         // 5. Camino de tierra y piedra que une secuencialmente las 4 islas
         drawStoneDirtPath();
 
-        // Barrera / valla pixelada en el camino hacia las zonas bloqueadas
+        // Barrera / valla pixelada en el camino hacia la zona bloqueada (entre LVL 03 y LVL 04)
         let barrShake = 0;
         if (barricadeAlert > 0) {
           barricadeAlert--;
           barrShake = (barricadeAlert % 4 < 2 ? 3 : -3);
         }
-        drawPixelRect(327 + barrShake, 206, 16, 4, barricadeAlert > 0 ? '#fde047' : '#ef4444');
-        drawPixelRect(329 + barrShake, 204, 12, 8, '#7f1d1d');
-        drawPixelRect(333 + barrShake, 202, 4, 12, barricadeAlert > 0 ? '#ffffff' : '#fca5a5');
+        drawPixelRect(460 + barrShake, 194, 16, 4, barricadeAlert > 0 ? '#fde047' : '#ef4444');
+        drawPixelRect(462 + barrShake, 192, 12, 8, '#7f1d1d');
+        drawPixelRect(466 + barrShake, 190, 4, 12, barricadeAlert > 0 ? '#ffffff' : '#fca5a5');
 
         // 6. Decoración de cada Bioma (Árboles, Ruinas, Cueva, Volcán, Castillo)
         const treeSway = Math.round(Math.sin(tick * 0.04));
@@ -1757,9 +1753,8 @@
         drawPixelTree(478, 142, treeSway);
         drawPixelTree(582, 146, -treeSway);
 
-        // Candados pixel art flotantes sobre las zonas bloqueadas (LVL 03 y LVL 04)
+        // Candado pixel art flotante sobre la zona bloqueada (LVL 04)
         const padShake = barricadeAlert > 0 ? (barricadeAlert % 4 < 2 ? 2 : -2) : 0;
-        drawPixelPadlock(403 + padShake, 200, tick);
         drawPixelPadlock(531 + padShake, 80, tick + 20);
 
         // 7. Personaje pixelado listo para avanzar y caminando entre niveles

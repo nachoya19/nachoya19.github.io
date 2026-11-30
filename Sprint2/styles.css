@@ -3609,6 +3609,99 @@ button, input, select {
   }
 }
 
+/* ==========================================================================
+   CITAS DE FUENTES Y BLOQUE DE REFERENCIAS EN FOOTER
+   ========================================================================== */
+.stat-source-note {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 0.75rem;
+  line-height: 1.4;
+}
+
+.stat-source-note a {
+  color: var(--cyan);
+  text-decoration: none;
+  transition: color 0.18s var(--ease-out);
+}
+
+.stat-source-note a:hover {
+  text-decoration: underline;
+  color: #67f2ff;
+}
+
+.benefits-sources {
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+  margin-top: 1.75rem;
+  text-align: center;
+}
+
+.footer-sources {
+  margin-bottom: 2.25rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.footer-sources-title {
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  color: var(--cyan);
+  margin-bottom: 1rem;
+}
+
+.footer-sources-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1.75rem;
+}
+
+.footer-source-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.footer-source-item strong {
+  font-size: 0.88rem;
+  color: var(--text-soft);
+}
+
+.footer-source-item span {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.38;
+}
+
+.footer-source-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  margin-top: 0.15rem;
+}
+
+.footer-source-link {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--cyan);
+  word-break: break-all;
+}
+
+.footer-source-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .footer-sources-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
