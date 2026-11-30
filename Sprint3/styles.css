@@ -1122,6 +1122,100 @@ img {
   gap: 1rem;
 }
 
+.val-kpi-card {
+  padding: 0.78rem 1rem;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.val-kpi-num {
+  font-size: clamp(1.55rem, 2.3vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.val-kpi-label {
+  font-size: clamp(0.88rem, 1.02vw, 0.98rem);
+  color: var(--text-soft);
+  line-height: 1.3;
+}
+
+.interview-card {
+  padding: 0.95rem 1.15rem;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--cyan);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.interview-card.is-gold {
+  border-top-color: var(--gold-bright);
+}
+
+.interview-head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.interview-avatar {
+  width: 66px;
+  height: 66px;
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: center top;
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+  background: var(--bg-alt);
+}
+
+.interview-name {
+  font-size: clamp(1.08rem, 1.35vw, 1.28rem);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.15;
+}
+
+.interview-role {
+  font-size: clamp(0.86rem, 1vw, 0.96rem);
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+.interview-card.is-gold .interview-role {
+  color: var(--gold-bright);
+}
+
+.interview-quote {
+  padding: 0.65rem 0.85rem;
+  border-left: 3px solid var(--cyan);
+  background: rgba(0, 229, 255, 0.06);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  font-size: clamp(0.95rem, 1.12vw, 1.08rem);
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--text);
+}
+
+.interview-card.is-gold .interview-quote {
+  border-left-color: var(--gold-bright);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.interview-insight {
+  font-size: clamp(0.88rem, 1.02vw, 0.98rem);
+  color: var(--text-soft);
+  line-height: 1.32;
+}
+
 /* ==========================================================================
    SLIDE 8: CIERRE Y PRÓXIMOS PASOS
    ========================================================================== */
@@ -1162,6 +1256,34 @@ img {
 .roadmap-desc {
   font-size: clamp(0.92rem, 1.1vw, 1.05rem);
   color: var(--text-soft);
+}
+
+.learnings-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.learning-item {
+  padding: 0.78rem 1rem;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--green);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.learning-item strong {
+  font-size: clamp(0.95rem, 1.12vw, 1.06rem);
+  color: var(--green);
+}
+
+.learning-item span {
+  font-size: clamp(0.88rem, 1.02vw, 0.98rem);
+  color: var(--text-soft);
+  line-height: 1.32;
 }
 
 .closing-banner {
@@ -1307,8 +1429,94 @@ img {
   gap: 0.75rem;
 }
 
-.cps-grid .pending-box.is-wide {
+.cps-grid .pending-box.is-wide,
+.cps-grid .cps-card.is-wide {
   grid-column: 1 / -1;
+}
+
+.cps-head-person {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-shrink: 0;
+}
+
+.cps-head-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: center top;
+  border: 1.5px solid var(--cyan-border);
+  background: var(--bg-alt);
+}
+
+.cps-card {
+  padding: 0.75rem 1rem;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cps-card.is-wide {
+  border-color: var(--green-border);
+  background: linear-gradient(135deg, rgba(0, 255, 102, 0.08) 0%, var(--surface) 75%);
+}
+
+.cps-card-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: 0.03em;
+}
+
+.cps-card.is-wide .cps-card-label {
+  color: var(--green);
+}
+
+.cps-card p {
+  font-size: clamp(0.88rem, 1.04vw, 0.98rem);
+  color: var(--text-soft);
+  line-height: 1.34;
+}
+
+.ssc-col-card {
+  padding: 1rem 1.15rem;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--green);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ssc-col-card.is-stop { border-top-color: var(--danger); }
+.ssc-col-card.is-continue { border-top-color: var(--cyan); }
+
+.ssc-col-tag {
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.ssc-col-card h3 {
+  font-size: clamp(1.08rem, 1.35vw, 1.25rem);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.ssc-col-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: clamp(0.92rem, 1.08vw, 1.04rem);
+  color: var(--text-soft);
+  line-height: 1.35;
 }
 
 /* Checklist BlackBoard y Fuentes (A9) */
@@ -1769,6 +1977,7 @@ img {
   .roadmap-row,
   .validation-metrics-row,
   .validation-cards-row,
+  .learnings-strip,
   .cps-grid,
   .sources-grid {
     grid-template-columns: 1fr;
