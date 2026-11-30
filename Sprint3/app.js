@@ -16,7 +16,6 @@
 
   const btnTimer = document.getElementById('btn-timer');
   const hudTimerText = document.getElementById('hud-timer-text');
-  const btnPrintPdf = document.getElementById('btn-print-pdf');
 
   const hpBar = document.getElementById('hp-bar');
   const btnPrev = document.getElementById('btn-prev');
@@ -163,8 +162,8 @@
     const CONFIG = {
       p1: {
         id: 'p1',
-        src: '../assets/sprites/sprites_p3_clean.png',
-        fallbackSrc: '../assets/sprites/sprites_p3.png',
+        src: 'assets/speaker_nacho.png',
+        fallbackSrc: '../assets/sprites/sprites_p3_clean.png',
         containerId: 'speaker-p1',
         canvasId: 'canvas-p1',
         badgeId: 'badge-p1',
@@ -173,8 +172,8 @@
       },
       p2: {
         id: 'p2',
-        src: '../assets/sprites/sprites_p6_clean.png',
-        fallbackSrc: '../assets/sprites/sprites_p6.png',
+        src: 'assets/speaker_alberto.png',
+        fallbackSrc: '../assets/sprites/sprites_p6_clean.png',
         containerId: 'speaker-p2',
         canvasId: 'canvas-p2',
         badgeId: 'badge-p2',
@@ -471,6 +470,101 @@
   }
 
   /* ------------------------------------------------------------------------
+     4B. ANIMACIONES DE TEXTO (LETTER FLIP) Y NUMBER COUNT-UP
+     ------------------------------------------------------------------------ */
+  const prefersReducedMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let activeCountRafs = [];
+
+  function initFlipWords() {
+    document.querySelectorAll('.fx-flip').forEach((el) => {
+      if (el.dataset.flipReady === '1') return;
+      const raw = (el.textContent || '').trim();
+      if (!el.getAttribute('aria-label')) {
+        el.setAttribute('aria-label', raw);
+      }
+      el.textContent = '';
+      Array.from(raw).forEach((ch, idx) => {
+        const span = document.createElement('span');
+        span.className = 'fx-flip-char';
+        span.style.setProperty('--i', String(idx));
+        span.setAttribute('aria-hidden', 'true');
+        span.textContent = ch === ' ' ? '\u00A0' : ch;
+        el.appendChild(span);
+      });
+      el.dataset.flipReady = '1';
+    });
+  }
+
+  function formatSpanishNumber(value, decimals, useThousands) {
+    if (useThousands) {
+      return Math.round(value).toLocaleString('es-ES');
+    }
+    if (decimals > 0) {
+      return value.toFixed(decimals).replace('.', ',');
+    }
+    return String(Math.round(value));
+  }
+
+  function cancelActiveCounts() {
+    activeCountRafs.forEach((id) => cancelAnimationFrame(id));
+    activeCountRafs = [];
+  }
+
+  function runSlideAnimations(slideEl) {
+    cancelActiveCounts();
+    if (!slideEl || prefersReducedMotion) return;
+
+    const DURATION = 850;
+    const singles = slideEl.querySelectorAll('[data-countup]');
+    singles.forEach((el) => {
+      const target = parseFloat(el.dataset.countup);
+      if (Number.isNaN(target)) return;
+      const decimals = Number(el.dataset.decimals || 0);
+      const useThousands = el.dataset.thousands === 'true';
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      const start = performance.now();
+
+      function tick(now) {
+        const p = Math.min(1, (now - start) / DURATION);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const current = target * eased;
+        el.textContent = prefix + formatSpanishNumber(current, decimals, useThousands) + suffix;
+        if (p < 1) {
+          activeCountRafs.push(requestAnimationFrame(tick));
+        } else {
+          el.textContent = prefix + formatSpanishNumber(target, decimals, useThousands) + suffix;
+        }
+      }
+      activeCountRafs.push(requestAnimationFrame(tick));
+    });
+
+    const ranges = slideEl.querySelectorAll('[data-countup-range]');
+    ranges.forEach((el) => {
+      const parts = (el.dataset.countupRange || '').split(',').map(Number);
+      if (parts.length !== 2 || parts.some(Number.isNaN)) return;
+      const [tA, tB] = parts;
+      const suffix = el.dataset.rangeSuffix || '';
+      const start = performance.now();
+
+      function tick(now) {
+        const p = Math.min(1, (now - start) / DURATION);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const a = Math.round(tA * eased);
+        const b = Math.round(tB * eased);
+        el.textContent = `${a}k-${b}k` + suffix.replace(/^k/, '');
+        if (p < 1) {
+          activeCountRafs.push(requestAnimationFrame(tick));
+        } else {
+          el.textContent = `${tA}k-${tB}${suffix}`;
+        }
+      }
+      activeCountRafs.push(requestAnimationFrame(tick));
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      5. NAVEGACIÓN PRINCIPAL
      ------------------------------------------------------------------------ */
   function updateHUD() {
@@ -519,6 +613,8 @@
 
     updateHUD();
     SpeakerEngine.update(currentIndex, true);
+    runSlideAnimations(slides[currentIndex]);
+    slides[currentIndex].scrollTop = 0;
   }
 
   /* ------------------------------------------------------------------------
@@ -587,11 +683,6 @@
     }
   });
 
-  btnPrintPdf.addEventListener('click', () => {
-    closeModals();
-    window.print();
-  });
-
   /* ------------------------------------------------------------------------
      7. ATAJOS DE TECLADO
      ------------------------------------------------------------------------ */
@@ -647,7 +738,9 @@
      ------------------------------------------------------------------------ */
   scanPendingItems();
   buildHpBar();
+  initFlipWords();
   updateHUD();
   renderTimer();
   SpeakerEngine.init();
+  runSlideAnimations(slides[currentIndex]);
 })();

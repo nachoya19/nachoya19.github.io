@@ -1,5 +1,5 @@
-<!DOCTYPE html>
 <html lang="es">
+<!DOCTYPE html>
 
 <head>
   <meta charset="UTF-8">
@@ -56,10 +56,6 @@
           <span aria-hidden="true">⏱</span>
           <span id="hud-timer-text">00:00 / 07:00</span>
         </button>
-        <button type="button" class="btn-pdf-export" id="btn-print-pdf"
-          title="Exportar presentación completa (Principal + Anexo) a PDF 16:9">
-          📄 PDF
-        </button>
       </div>
     </header>
 
@@ -86,7 +82,7 @@
                   <path d="M44 46 L48 50 L56 42" stroke="#070a12" stroke-width="3" stroke-linecap="round"
                     stroke-linejoin="round" />
                 </svg>
-                <h1 class="cover-title">SENTINEL</h1>
+                <h1 class="cover-title fx-flip" aria-label="SENTINEL">SENTINEL</h1>
               </div>
 
               <p class="cover-slogan">«Sentinel: no formamos empleados; entrenamos instintos»</p>
@@ -126,7 +122,7 @@
 
               <div class="cover-actions">
                 <button type="button" class="btn-primary-hero" id="btn-start-deck">
-                  ▶ INICIAR DEFENSA (7 MIN)
+                  ▶ INICIAR DEFENSA
                 </button>
                 <a href="https://sentinel-proyecto.vercel.app" target="_blank" rel="noopener noreferrer"
                   class="cover-webapp-link">
@@ -148,30 +144,32 @@
           data-title="El Problema: Problem Statement" data-slot="0:30 - 1:00 · Nacho">
           <div class="slide-inner">
             <div class="slide-head">
-              <h2 class="slide-title">Un solo clic cuesta hasta <span class="text-danger">80.000 €</span></h2>
-              <p class="slide-lead">El perímetro técnico ya no basta cuando el ataque apunta directo a la bandeja de entrada.</p>
+              <h2 class="slide-title">Un solo clic cuesta hasta <span
+                  class="text-danger fx-marker fx-marker-danger">80.000 €</span></h2>
+              <p class="slide-lead">El perímetro técnico ya no basta cuando el ataque apunta directo a la bandeja de
+                entrada.</p>
             </div>
 
             <div class="problem-grid">
               <div class="problem-kpis">
-                <div class="kpi-hero-block danger">
-                  <div class="kpi-big-num text-danger">33,1%</div>
+                <div class="kpi-hero-block danger anim-stagger" style="--stagger:0;">
+                  <div class="kpi-big-num text-danger" data-countup="33.1" data-decimals="1" data-suffix="%">33,1%</div>
                   <div class="kpi-text-col">
                     <div class="kpi-headline">De los empleados cae en phishing sin formación</div>
                     <div class="kpi-source">Fuente: KnowBe4 Benchmarking Report 2025</div>
                   </div>
                 </div>
 
-                <div class="kpi-hero-block cyan">
-                  <div class="kpi-big-num text-cyan">60%</div>
+                <div class="kpi-hero-block cyan anim-stagger" style="--stagger:1;">
+                  <div class="kpi-big-num text-cyan" data-countup="60" data-suffix="%">60%</div>
                   <div class="kpi-text-col">
                     <div class="kpi-headline">De las brechas implican factor humano</div>
                     <div class="kpi-source">Fuente: Verizon Data Breach Investigations Report 2025</div>
                   </div>
                 </div>
 
-                <div class="kpi-hero-block gold">
-                  <div class="kpi-big-num text-gold">35k-80k €</div>
+                <div class="kpi-hero-block gold anim-stagger" style="--stagger:2;">
+                  <div class="kpi-big-num text-gold" data-countup-range="35,80" data-range-suffix="k €">35k-80k €</div>
                   <div class="kpi-text-col">
                     <div class="kpi-headline">Coste medio por ataque exitoso en pymes</div>
                     <div class="kpi-source">Fuente: ITGlobal / INCIBE (impacto medio en pymes)</div>
@@ -179,13 +177,13 @@
                 </div>
               </div>
 
-              <div class="incibe-chart-panel">
+              <div class="incibe-chart-panel anim-stagger" style="--stagger:2;">
                 <div class="chart-panel-top">
                   <div>
                     <div class="chart-panel-title">Incidentes en España (INCIBE 2025)</div>
                     <div class="kpi-source">Crecimiento interanual registrado en el ecosistema nacional</div>
                   </div>
-                  <div class="chart-growth-num">+26%</div>
+                  <div class="chart-growth-num" data-countup="26" data-prefix="+" data-suffix="%">+26%</div>
                 </div>
 
                 <svg class="incibe-svg" viewBox="0 0 520 220" role="img"
@@ -201,31 +199,42 @@
                   <line x1="45" y1="104" x2="485" y2="104" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4" />
                   <line x1="45" y1="172" x2="485" y2="172" stroke="rgba(255,255,255,0.18)" />
 
-                  <!-- Barras comparativas -->
-                  <rect x="95" y="96" width="90" height="76" rx="6" fill="rgba(0, 229, 255, 0.25)" stroke="#00e5ff" stroke-width="2" />
-                  <text x="140" y="84" fill="#cbd5e1" font-size="16" font-weight="700" text-anchor="middle">~97.000</text>
+                  <!-- Barras comparativas con crecimiento vertical -->
+                  <rect class="svg-bar-grow" style="--delay:0.12s;" x="95" y="96" width="90" height="76" rx="6"
+                    fill="rgba(0, 229, 255, 0.25)" stroke="#00e5ff" stroke-width="2" />
+                  <text class="svg-pop" style="--delay:0.35s;" x="140" y="84" fill="#cbd5e1" font-size="16"
+                    font-weight="700" text-anchor="middle">~97.000</text>
                   <text x="140" y="198" fill="#94a3b8" font-size="15" font-weight="600" text-anchor="middle">2024</text>
 
-                  <rect x="315" y="42" width="110" height="130" rx="6" fill="url(#incibe-area)" stroke="#ff3366" stroke-width="2.5" />
-                  <text x="370" y="28" fill="#ff3366" font-size="22" font-weight="700" text-anchor="middle">122.223</text>
-                  <text x="370" y="198" fill="#f4f7fc" font-size="15" font-weight="700" text-anchor="middle">2025 (INCIBE)</text>
+                  <rect class="svg-bar-grow" style="--delay:0.28s;" x="315" y="42" width="110" height="130" rx="6"
+                    fill="url(#incibe-area)" stroke="#ff3366" stroke-width="2.5" />
+                  <text class="svg-pop" style="--delay:0.52s;" x="370" y="28" fill="#ff3366" font-size="22"
+                    font-weight="700" text-anchor="middle">122.223</text>
+                  <text x="370" y="198" fill="#f4f7fc" font-size="15" font-weight="700" text-anchor="middle">2025
+                    (INCIBE)</text>
 
-                  <!-- Flecha de tendencia -->
-                  <path d="M 195 92 L 300 48" stroke="#ffbe0b" stroke-width="3" stroke-dasharray="6 4" />
-                  <polygon points="306,45 294,44 299,55" fill="#ffbe0b" />
-                  <rect x="215" y="48" width="66" height="26" rx="13" fill="#ffbe0b" />
-                  <text x="248" y="66" fill="#070a12" font-size="14" font-weight="700" text-anchor="middle">+26%</text>
+                  <!-- Flecha de tendencia animada -->
+                  <path class="svg-line-draw" style="--delay:0.42s;" d="M 195 92 L 300 48" stroke="#ffbe0b"
+                    stroke-width="3" fill="none" />
+                  <polygon class="svg-pop" style="--delay:0.65s;" points="306,45 294,44 299,55" fill="#ffbe0b" />
+                  <g class="svg-pop" style="--delay:0.62s;">
+                    <rect x="215" y="48" width="66" height="26" rx="13" fill="#ffbe0b" />
+                    <text x="248" y="66" fill="#070a12" font-size="14" font-weight="700"
+                      text-anchor="middle">+26%</text>
+                  </g>
                 </svg>
 
                 <div class="chart-panel-foot">
                   <span>Objetivo crítico: pymes sin equipo dedicado de ciberseguridad</span>
-                  <strong class="text-danger tabular">122.223 casos</strong>
+                  <strong class="text-danger tabular" data-countup="122223" data-thousands="true"
+                    data-suffix=" casos">122.223 casos</strong>
                 </div>
               </div>
             </div>
 
             <div class="slide-sources">
-              <strong>Fuentes:</strong> KnowBe4 Benchmarking Report 2025 · Verizon DBIR 2025 · INCIBE Balance de Ciberseguridad 2025 (122.223 incidentes; 25.133 de phishing) · ITGlobal.
+              <strong>Fuentes:</strong> KnowBe4 Benchmarking Report 2025 · Verizon DBIR 2025 · INCIBE Balance de
+              Ciberseguridad 2025 (122.223 incidentes; 25.133 de phishing) · ITGlobal.
             </div>
           </div>
           <div class="print-slide-footer">
@@ -241,7 +250,8 @@
           data-title="Buyer vs. User Persona" data-slot="1:00 - 1:30 · Nacho">
           <div class="slide-inner">
             <div class="slide-head">
-              <h2 class="slide-title">Quien compra busca <span class="text-cyan">continuidad</span>; quien usa sufre <span class="text-danger">saturación</span></h2>
+              <h2 class="slide-title">Quien compra busca <span class="text-cyan">continuidad</span>; quien usa sufre
+                <span class="text-danger">saturación</span></h2>
               <p class="slide-lead">Un despiste en segundos compromete tres años de esfuerzo de toda la agencia.</p>
             </div>
 
@@ -253,17 +263,21 @@
                   <div class="persona-meta">
                     <span class="persona-role-line text-cyan">BUYER PERSONA · QUIEN PAGA</span>
                     <h3 class="persona-name">Roberto</h3>
-                    <p class="persona-context">Fundador de agencia de marketing · Startup de 3 años, 30 empleados sin equipo IT</p>
+                    <p class="persona-context">Fundador de agencia de marketing · Startup de 3 años, 30 empleados sin
+                      equipo IT</p>
                   </div>
                 </div>
 
                 <blockquote class="persona-quote">
-                  «Un solo despiste puede filtrar estrategias de clientes, paralizar la agencia e incumplir protección de datos.»
+                  «Un solo despiste puede filtrar estrategias de clientes, paralizar la agencia e incumplir protección
+                  de datos.»
                 </blockquote>
 
                 <ul class="persona-points">
-                  <li><strong class="text-cyan">✓</strong> Frustración: invierte en formación que su equipo ignora u olvida.</li>
-                  <li><strong class="text-cyan">✓</strong> Necesita evitar brechas, pérdidas económicas y daño reputacional.</li>
+                  <li><strong class="text-cyan">✓</strong> Frustración: invierte en formación que su equipo ignora u
+                    olvida.</li>
+                  <li><strong class="text-cyan">✓</strong> Necesita evitar brechas, pérdidas económicas y daño
+                    reputacional.</li>
                 </ul>
               </article>
 
@@ -275,7 +289,8 @@
                   <div class="persona-meta">
                     <span class="persona-role-line text-danger">USER PERSONA · QUIEN USA</span>
                     <h3 class="persona-name">Diseñador / Equipo</h3>
-                    <p class="persona-context">Experto en marketing y diseño · Saturado por picos de trabajo y correos</p>
+                    <p class="persona-context">Experto en marketing y diseño · Saturado por picos de trabajo y correos
+                    </p>
                   </div>
                 </div>
 
@@ -284,14 +299,17 @@
                 </blockquote>
 
                 <ul class="persona-points">
-                  <li><strong class="text-danger">!</strong> Se le atraganta la seguridad técnica y olvidó los vídeos teóricos.</li>
-                  <li><strong class="text-danger">!</strong> Necesita micro-entrenamiento práctico y recompensas diarias.</li>
+                  <li><strong class="text-danger">!</strong> Se le atraganta la seguridad técnica y olvidó los vídeos
+                    teóricos.</li>
+                  <li><strong class="text-danger">!</strong> Necesita micro-entrenamiento práctico y recompensas
+                    diarias.</li>
                 </ul>
               </article>
             </div>
 
             <div class="slide-sources">
-              <strong>Marco normativo de referencia:</strong> Reglamento (UE) 2016/679 (RGPD) · Directiva (UE) 2022/2555 (NIS2) · Arquetipos definidos para pyme española sin equipo dedicado de seguridad.
+              <strong>Marco normativo de referencia:</strong> Reglamento (UE) 2016/679 (RGPD) · Directiva (UE) 2022/2555
+              (NIS2) · Arquetipos definidos para pyme española sin equipo dedicado de seguridad.
             </div>
           </div>
           <div class="print-slide-footer">
@@ -307,14 +325,16 @@
           data-title="El Problema: Customer Journey" data-slot="1:30 - 1:50 · Nacho">
           <div class="slide-inner">
             <div class="slide-head">
-              <h2 class="slide-title">De formación ignorada a <span class="text-danger">parálisis</span> de la empresa</h2>
+              <h2 class="slide-title">De formación ignorada a <span class="text-danger">parálisis</span> de la empresa
+              </h2>
               <p class="slide-lead">Los 3 momentos críticos donde Roberto y su equipo sufren el problema.</p>
             </div>
 
             <div class="journey-track">
-              <article class="journey-step step-ok">
+              <article class="journey-step step-ok anim-stagger" style="--stagger:0;">
                 <div class="journey-icon-wrap" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
                     <rect x="3" y="4" width="18" height="18" rx="2" />
                     <line x1="16" y1="2" x2="16" y2="6" />
                     <line x1="8" y1="2" x2="8" y2="6" />
@@ -322,38 +342,44 @@
                     <path d="m9 16 2 2 4-4" />
                   </svg>
                 </div>
-                <div class="journey-metric text-green">1 DÍA</div>
+                <div class="journey-metric text-green" data-countup="1" data-suffix=" DÍA">1 DÍA</div>
                 <h3 class="journey-title">Formación inútil e ignorada</h3>
-                <p class="journey-desc">Inversión en vídeos teóricos que el empleado completa por compromiso y olvida.</p>
+                <p class="journey-desc">Inversión en vídeos teóricos que el empleado completa por compromiso y olvida.
+                </p>
                 <div class="journey-source">Contexto habitual en cursos anuales</div>
               </article>
 
               <div class="journey-arrow" aria-hidden="true">→</div>
 
-              <article class="journey-step step-warn">
+              <article class="journey-step step-warn anim-stagger" style="--stagger:1;">
                 <div class="journey-icon-wrap" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10" />
                     <polyline points="12 6 12 12 16 14" />
                   </svg>
                 </div>
-                <div class="journey-metric text-gold">&lt; 60 s</div>
+                <div class="journey-metric text-gold" data-countup="60" data-prefix="< " data-suffix=" s">&lt; 60 s
+                </div>
                 <h3 class="journey-title">Pico de estrés y clic</h3>
-                <p class="journey-desc">Exceso de tareas y correos; cae en segundos y solo <strong>1 de cada 5</strong> reporta a IT.</p>
+                <p class="journey-desc">Exceso de tareas y correos; cae en segundos y solo <strong>1 de cada 5</strong>
+                  reporta a IT.</p>
                 <div class="journey-source">Fuente: Verizon DBIR 2025</div>
               </article>
 
               <div class="journey-arrow" aria-hidden="true">→</div>
 
-              <article class="journey-step step-crit">
+              <article class="journey-step step-crit anim-stagger" style="--stagger:2;">
                 <div class="journey-icon-wrap" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path
+                      d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
                     <line x1="12" y1="9" x2="12" y2="13" />
                     <line x1="12" y1="17" x2="12.01" y2="17" />
                   </svg>
                 </div>
-                <div class="journey-metric text-danger">254 DÍAS</div>
+                <div class="journey-metric text-danger" data-countup="254" data-suffix=" DÍAS">254 DÍAS</div>
                 <h3 class="journey-title">Filtración y parálisis</h3>
                 <p class="journey-desc">Datos filtrados, pérdida económica, daño reputacional e incumplimiento RGPD.</p>
                 <div class="journey-source">Fuente: IBM / Ponemon Cost of a Data Breach</div>
@@ -361,7 +387,9 @@
             </div>
 
             <div class="slide-sources">
-              <strong>Fuentes:</strong> Verizon DBIR 2025 (tiempo mediano de clic &lt; 60 s y ~20% de reporte a IT) · IBM Security / Ponemon Cost of a Data Breach Report (~254 días de detección y contención en ingeniería social).
+              <strong>Fuentes:</strong> Verizon DBIR 2025 (tiempo mediano de clic &lt; 60 s y ~20% de reporte a IT) ·
+              IBM Security / Ponemon Cost of a Data Breach Report (~254 días de detección y contención en ingeniería
+              social).
             </div>
           </div>
           <div class="print-slide-footer">
@@ -377,8 +405,10 @@
           data-title="La Solución: Competencia (USP)" data-slot="1:50 - 2:15 · Alberto">
           <div class="slide-inner">
             <div class="slide-head">
-              <h2 class="slide-title">Aprendizaje <span class="text-green">inmediato</span>, recompensas y detección dual</h2>
-              <p class="slide-lead">Frente a formación pasiva y castigos tardíos, Sentinel entrena hábitos diarios reales.</p>
+              <h2 class="slide-title">Aprendizaje <span class="text-green fx-marker fx-marker-green">inmediato</span>,
+                recompensas y detección dual</h2>
+              <p class="slide-lead">Frente a formación pasiva y castigos tardíos, Sentinel entrena hábitos diarios
+                reales.</p>
             </div>
 
             <table class="usp-table">
@@ -390,36 +420,47 @@
                 </tr>
               </thead>
               <tbody>
-                <tr>
+                <tr class="anim-stagger" style="--stagger:0;">
                   <td class="usp-col-dim">Método de aprendizaje</td>
-                  <td class="usp-col-bad"><span class="usp-mark-bad">✗</span>Vídeos largos y cursos teóricos pasivos (Smartfense)</td>
-                  <td class="usp-col-good"><span class="usp-mark-good">✓</span><strong>Micro-aprendizaje interactivo</strong> en el momento real</td>
+                  <td class="usp-col-bad"><span class="usp-mark-bad">✗</span>Vídeos largos y cursos teóricos pasivos
+                    (Smartfense)</td>
+                  <td class="usp-col-good"><span class="usp-mark-good">✓</span><strong>Micro-aprendizaje
+                      interactivo</strong> en el momento real</td>
                 </tr>
-                <tr>
+                <tr class="anim-stagger" style="--stagger:1;">
                   <td class="usp-col-dim">Respuesta ante un fallo</td>
-                  <td class="usp-col-bad"><span class="usp-mark-bad">✗</span>Aviso genérico o penalización tardía (KnowBe4)</td>
-                  <td class="usp-col-good"><span class="usp-mark-good">✓</span><strong>Shock Room inmediata</strong> con análisis de 3 señales</td>
+                  <td class="usp-col-bad"><span class="usp-mark-bad">✗</span>Aviso genérico o penalización tardía
+                    (KnowBe4)</td>
+                  <td class="usp-col-good"><span class="usp-mark-good">✓</span><strong>Shock Room inmediata</strong> con
+                    análisis de 3 señales</td>
                 </tr>
-                <tr>
+                <tr class="anim-stagger" style="--stagger:2;">
                   <td class="usp-col-dim">Motivación del empleado</td>
-                  <td class="usp-col-bad"><span class="usp-mark-bad">✗</span>Obligación normativa sin recompensa (Hoxhunt)</td>
-                  <td class="usp-col-good"><span class="usp-mark-good">✓</span><strong>Puntos canjeables</strong> por beneficios reales en la empresa</td>
+                  <td class="usp-col-bad"><span class="usp-mark-bad">✗</span>Obligación normativa sin recompensa
+                    (Hoxhunt)</td>
+                  <td class="usp-col-good"><span class="usp-mark-good">✓</span><strong>Puntos canjeables</strong> por
+                    beneficios reales en la empresa</td>
                 </tr>
-                <tr>
+                <tr class="anim-stagger" style="--stagger:3;">
                   <td class="usp-col-dim">Alcance de detección</td>
-                  <td class="usp-col-bad"><span class="usp-mark-bad">✗</span>Solo mide clics en simulaciones internas (Cofense)</td>
-                  <td class="usp-col-good"><span class="usp-mark-good">✓</span><strong>Detección dual:</strong> auditorías + reportes reales</td>
+                  <td class="usp-col-bad"><span class="usp-mark-bad">✗</span>Solo mide clics en simulaciones internas
+                    (Cofense)</td>
+                  <td class="usp-col-good"><span class="usp-mark-good">✓</span><strong>Detección dual:</strong>
+                    auditorías + reportes reales</td>
                 </tr>
-                <tr>
+                <tr class="anim-stagger" style="--stagger:4;">
                   <td class="usp-col-dim">Cultura de seguridad</td>
-                  <td class="usp-col-bad"><span class="usp-mark-bad">✗</span>Miedo a equivocarse y baja proactividad (Kymatio)</td>
-                  <td class="usp-col-good"><span class="usp-mark-good">✓</span><strong>Hábito diario gamificado</strong> y visibilidad en tiempo real</td>
+                  <td class="usp-col-bad"><span class="usp-mark-bad">✗</span>Miedo a equivocarse y baja proactividad
+                    (Kymatio)</td>
+                  <td class="usp-col-good"><span class="usp-mark-good">✓</span><strong>Hábito diario gamificado</strong>
+                    y visibilidad en tiempo real</td>
                 </tr>
               </tbody>
             </table>
 
             <div class="slide-sources">
-              <strong>Fuentes:</strong> Análisis competitivo propio (Smartfense, KnowBe4, Hoxhunt, Cofense, Kymatio) · KnowBe4 Phishing by Industry Benchmarking Report 2025.
+              <strong>Fuentes:</strong> Análisis competitivo propio (Smartfense, KnowBe4, Hoxhunt, Cofense, Kymatio) ·
+              KnowBe4 Phishing by Industry Benchmarking Report 2025.
             </div>
           </div>
           <div class="print-slide-footer">
@@ -435,42 +476,39 @@
           data-title="La Solución: Demo MVP en vivo" data-slot="2:15 - 4:15 · Alberto narra + Nacho opera">
           <div class="slide-inner">
             <div class="slide-head">
-              <h2 class="slide-title">Demo MVP en vivo: del clic al <span class="text-cyan">Shock Room</span></h2>
-              <p class="slide-lead">Alberto narra el flujo del empleado y gerente mientras Nacho opera la plataforma real.</p>
+              <h2 class="slide-title">Demo MVP en vivo: del clic al <span class="text-danger fx-flip"
+                  aria-label="Shock Room">Shock Room</span></h2>
+              <p class="slide-lead">Alberto narra el flujo del empleado y gerente mientras Nacho opera la plataforma
+                real.</p>
             </div>
 
             <div class="demo-layout">
               <div class="demo-steps">
-                <div class="demo-step-row">
+                <div class="demo-step-row anim-stagger" style="--stagger:0;">
                   <div class="demo-step-num tabular">1</div>
                   <div>
                     <div class="demo-step-title">Login dual + Correo en bandeja</div>
-                    <div class="demo-step-desc">Acceso Empleado o Directivo (Vite + React TS + Tailwind); llega el simulacro al correo.</div>
+                    <div class="demo-step-desc">Acceso Empleado o Directivo (Vite + React TS + Tailwind); llega el
+                      simulacro al correo.</div>
                   </div>
                 </div>
 
-                <div class="demo-step-row is-shock">
+                <div class="demo-step-row is-shock anim-stagger" style="--stagger:1;">
                   <div class="demo-step-num tabular">2</div>
                   <div>
-                    <div class="demo-step-title">Shock Room o reenvío a reports@sentinel.com</div>
-                    <div class="demo-step-desc">Al caer, abre la Shock Room con las 3 pistas; al reenviar, valida contra logs, suma puntos para la tienda o alerta al admin si es real.</div>
+                    <div class="demo-step-title"><span class="text-danger">Shock Room</span> o reenvío a reports@sentinel.com</div>
+                    <div class="demo-step-desc">Al caer, abre la Shock Room con las 3 pistas; al reenviar, valida contra
+                      logs, suma puntos para la tienda o alerta al admin si es real.</div>
                   </div>
                 </div>
 
-                <div class="demo-step-row is-win">
+                <div class="demo-step-row is-win anim-stagger" style="--stagger:2;">
                   <div class="demo-step-num tabular">3</div>
                   <div>
                     <div class="demo-step-title">Panel Administrador y Tienda</div>
-                    <div class="demo-step-desc">Ranking, evolución de clics, clics por departamento, % reporte mensual, altas, buzón de amenazas reales y premios canjeables.</div>
+                    <div class="demo-step-desc">Ranking, evolución de clics, clics por departamento, % reporte mensual,
+                      altas, buzón de amenazas reales y premios canjeables.</div>
                   </div>
-                </div>
-
-                <div class="pending-box" data-pending="demo-video-planb"
-                  data-pending-slide="Slide 6 · Demo MVP"
-                  data-pending-summary="Enlace al vídeo Demo Plan B (2 min) y capturas reales actualizadas de la WebApp si se desean">
-                  <span class="pending-badge">⚠ PENDIENTE · VÍDEO PLAN B</span>
-                  <div class="pending-title">Enlace vídeo Demo Plan B (2 min)</div>
-                  <div class="pending-hint">Pásanos el enlace del vídeo de respaldo (y capturas reales de la Shock Room/panel de sentinel-proyecto.vercel.app si quieres sustituir el mockup).</div>
                 </div>
               </div>
 
@@ -484,14 +522,15 @@
                     <a href="https://sentinel-proyecto.vercel.app" target="_blank" rel="noopener noreferrer"
                       class="browser-open-btn">Abrir Demo ↗</a>
                   </div>
-                  <img src="../assets/img/sentinelMVP.png" alt="Vista previa de la WebApp Sentinel MVP"
+                  <img src="assets/mvp_dashboard.jpg" alt="Panel real de la WebApp Sentinel desplegada"
                     class="browser-shot">
                 </div>
               </div>
             </div>
 
             <div class="slide-sources">
-              <strong>Referencia métrica &lt; 10%:</strong> KnowBe4 Phishing by Industry Benchmarking Report 2025 (reducción de tasa de clics con entrenamiento continuo).
+              <strong>Referencia métrica &lt; 10%:</strong> KnowBe4 Phishing by Industry Benchmarking Report 2025
+              (reducción de tasa de clics con entrenamiento continuo).
             </div>
           </div>
           <div class="print-slide-footer">
@@ -507,30 +546,33 @@
           data-title="Validación con Clientes Reales" data-slot="4:15 - 5:30 · Alberto">
           <div class="slide-inner">
             <div class="slide-head">
-              <h2 class="slide-title">Validación real fuera del aula</h2>
+              <h2 class="slide-title"><span class="text-cyan">Validación real</span> fuera del aula</h2>
               <p class="slide-lead">Entrevistas con responsables reales que revelan dónde está el mayor encaje.</p>
             </div>
 
             <div class="validation-layout">
               <div class="validation-metrics-row">
-                <article class="val-kpi-card">
-                  <span class="val-kpi-num text-cyan">2 / 2</span>
-                  <span class="val-kpi-label">Entrevistas externas a codirección y dirección comercial en pymes reales.</span>
+                <article class="val-kpi-card anim-stagger" style="--stagger:0;">
+                  <span class="val-kpi-num text-cyan" data-countup="2" data-suffix=" / 2">2 / 2</span>
+                  <span class="val-kpi-label">Entrevistas externas a codirección y dirección comercial en pymes
+                    reales.</span>
                 </article>
 
-                <article class="val-kpi-card">
-                  <span class="val-kpi-num text-green">100%</span>
-                  <span class="val-kpi-label">Validan el núcleo: simulaciones continuas + formación inmediata en el fallo.</span>
+                <article class="val-kpi-card anim-stagger" style="--stagger:1;">
+                  <span class="val-kpi-num text-green" data-countup="100" data-suffix="%">100%</span>
+                  <span class="val-kpi-label">Validan el núcleo: simulaciones continuas + formación inmediata en el
+                    fallo.</span>
                 </article>
 
-                <article class="val-kpi-card">
+                <article class="val-kpi-card anim-stagger" style="--stagger:2;">
                   <span class="val-kpi-num text-gold">Foco pyme</span>
-                  <span class="val-kpi-label">Micropyme (10 pers.) pide cero fricción; pyme tech/telecom busca seguimiento continuo.</span>
+                  <span class="val-kpi-label">Micropyme (10 pers.) pide cero fricción; pyme tech/telecom busca
+                    seguimiento continuo.</span>
                 </article>
               </div>
 
               <div class="validation-cards-row">
-                <article class="interview-card">
+                <article class="interview-card anim-stagger" style="--stagger:3;">
                   <div class="interview-head">
                     <img src="assets/entrevistada_yolanda.jpg" alt="Yolanda Jareño" class="interview-avatar">
                     <div>
@@ -539,14 +581,16 @@
                     </div>
                   </div>
                   <blockquote class="interview-quote">
-                    «Las simulaciones de correos fraudulentos y la formación inmediata cuando se comete un error me parecen lo más interesante.»
+                    «Las simulaciones de correos fraudulentos y la formación inmediata cuando se comete un error me
+                    parecen lo más interesante.»
                   </blockquote>
                   <p class="interview-insight">
-                    <strong>Aprendizaje:</strong> En 10 personas sobran departamentos/premios; prioriza ahorro de tiempo y gestión autónoma.
+                    <strong>Aprendizaje:</strong> En 10 personas sobran departamentos/premios; prioriza ahorro de tiempo
+                    y gestión autónoma.
                   </p>
                 </article>
 
-                <article class="interview-card is-gold">
+                <article class="interview-card is-gold anim-stagger" style="--stagger:4;">
                   <div class="interview-head">
                     <img src="assets/entrevistado_jesus.jpg" alt="Jesús Fernando Oya" class="interview-avatar">
                     <div>
@@ -555,10 +599,12 @@
                     </div>
                   </div>
                   <blockquote class="interview-quote">
-                    «Lo más valioso es hacer participar al empleado en la seguridad con correos constantes; no tenemos nada parecido.»
+                    «Lo más valioso es hacer participar al empleado en la seguridad con correos constantes; no tenemos
+                    nada parecido.»
                   </blockquote>
                   <p class="interview-insight">
-                    <strong>Aprendizaje:</strong> Alta preocupación por datos de clientes (70% plantilla con correo); ve Sentinel complementario a su cloud.
+                    <strong>Aprendizaje:</strong> Alta preocupación por datos de clientes (70% plantilla con correo); ve
+                    Sentinel complementario a su cloud.
                   </p>
                 </article>
               </div>
@@ -577,45 +623,53 @@
           data-title="Cierre y Próximos Pasos" data-slot="5:30 - 6:15 · Nacho &amp; Alberto">
           <div class="slide-inner">
             <div class="slide-head">
-              <h2 class="slide-title">Próximo nivel: <span class="text-cyan">ecosistema conectado</span> y backend</h2>
+              <h2 class="slide-title">Próximo nivel: <span class="text-cyan fx-marker fx-marker-cyan">ecosistema
+                  conectado</span> y backend</h2>
               <p class="slide-lead">De un MVP funcional en mínimos clics a telemetría real en tiempo real.</p>
             </div>
 
             <div class="roadmap-row">
-              <article class="roadmap-node">
+              <article class="roadmap-node anim-stagger" style="--stagger:0;">
                 <span class="roadmap-phase">SPRINT 4 · BACKEND</span>
                 <h3 class="roadmap-title">Backend mínimo de auditoría</h3>
-                <p class="roadmap-desc">Verificación real de envíos y reenvíos a reports@sentinel.com contra logs y métricas por empleado.</p>
+                <p class="roadmap-desc">Verificación real de envíos y reenvíos a reports@sentinel.com contra logs y
+                  métricas por empleado.</p>
               </article>
 
-              <article class="roadmap-node is-ai">
+              <article class="roadmap-node is-ai anim-stagger" style="--stagger:1;">
                 <span class="roadmap-phase">ENTREGA FINAL · ECOSISTEMA</span>
                 <h3 class="roadmap-title">Telemetría en tiempo real</h3>
-                <p class="roadmap-desc">Cada auditoría o amenaza real detectada actualiza al instante los KPIs, ranking y tienda de recompensas.</p>
+                <p class="roadmap-desc">Cada auditoría o amenaza real detectada actualiza al instante los KPIs, ranking
+                  y tienda de recompensas.</p>
               </article>
 
-              <article class="roadmap-node is-compliance">
+              <article class="roadmap-node is-compliance anim-stagger" style="--stagger:2;">
                 <span class="roadmap-phase">ESCALA · INTEGRACIÓN</span>
                 <h3 class="roadmap-title">API M365 / Workspace e IA</h3>
-                <p class="roadmap-desc">Despliegue automático en bandeja corporativa, correos contextuales por puesto y reportes RGPD/NIS2.</p>
+                <p class="roadmap-desc">Despliegue automático en bandeja corporativa, correos contextuales por puesto y
+                  reportes RGPD/NIS2.</p>
               </article>
             </div>
 
             <div class="learnings-strip">
               <div class="learning-item">
                 <strong>Aprendizaje 1 · Toque de realidad MVP</strong>
-                <span>Priorizar lo esencial y saber dejar fuera funcionalidades secundarias para entregar valor real a tiempo.</span>
+                <span>Priorizar lo esencial y saber dejar fuera funcionalidades secundarias para entregar valor real a
+                  tiempo.</span>
               </div>
               <div class="learning-item">
                 <strong>Aprendizaje 2 · UX en mínimos clics</strong>
-                <span>Materializar las ideas de entregas previas en una web interactiva simple, rápida y eficaz para el usuario.</span>
+                <span>Materializar las ideas de entregas previas en una web interactiva simple, rápida y eficaz para el
+                  usuario.</span>
               </div>
             </div>
 
             <div class="closing-banner">
               <div>
-                <div class="closing-quote">«Con Sentinel, cada empleado pasa de eslabón débil a primera línea de defensa»</div>
-                <div class="text-cyan" style="font-weight:700; margin-top:0.25rem;">🌐 sentinel-proyecto.vercel.app · «Sentinel: no formamos empleados; entrenamos instintos»</div>
+                <div class="closing-quote">«Con Sentinel, cada empleado pasa de eslabón débil a primera línea de
+                  defensa»</div>
+                <div class="text-cyan" style="font-weight:700; margin-top:0.25rem;">🌐 sentinel-proyecto.vercel.app ·
+                  «Sentinel: no formamos empleados; entrenamos instintos»</div>
               </div>
               <div class="closing-actions">
                 <button type="button" class="btn-annex-jump" id="btn-jump-annex">
@@ -638,28 +692,38 @@
           <div class="slide-inner">
             <div class="slide-head">
               <h2 class="slide-title">Anexo A1: Objetivo del Sprint 3 y cumplimiento</h2>
-              <p class="slide-lead">Objetivo cumplido: MVP frontend funcional con happy path + entrevistas reales a profesionales.</p>
+              <p class="slide-lead">Objetivo cumplido: MVP frontend funcional con happy path + entrevistas reales a
+                profesionales.</p>
             </div>
 
             <div class="annex-grid-3">
               <article class="annex-card">
                 <h3>Front-end MVP operativo</h3>
-                <p>Plataforma en <strong>Vite + React TS + Tailwind</strong> con login dual, Shock Room, tienda de recompensas y panel admin.</p>
-                <div class="status-meter-track"><div class="status-meter-fill" style="width: 100%;"></div></div>
+                <p>Plataforma en <strong>Vite + React TS + Tailwind</strong> con login dual, Shock Room, tienda de
+                  recompensas y panel admin.</p>
+                <div class="status-meter-track">
+                  <div class="status-meter-fill" style="width: 100%;"></div>
+                </div>
                 <strong class="text-green">✓ Cumplido</strong>
               </article>
 
               <article class="annex-card">
                 <h3>Entrevistas externas reales</h3>
-                <p>2 entrevistas completas (Yolanda Jareño y Jesús Fernando Oya) para obtener visión objetiva de mercado.</p>
-                <div class="status-meter-track"><div class="status-meter-fill" style="width: 100%;"></div></div>
+                <p>2 entrevistas completas (Yolanda Jareño y Jesús Fernando Oya) para obtener visión objetiva de
+                  mercado.</p>
+                <div class="status-meter-track">
+                  <div class="status-meter-fill" style="width: 100%;"></div>
+                </div>
                 <strong class="text-green">✓ 2 / 2 realizadas</strong>
               </article>
 
               <article class="annex-card">
                 <h3>Despliegue público web</h3>
-                <p>Accesible online en <strong>sentinel-proyecto.vercel.app</strong> y enlazado desde el selector arcade.</p>
-                <div class="status-meter-track"><div class="status-meter-fill" style="width: 100%;"></div></div>
+                <p>Accesible online en <strong>sentinel-proyecto.vercel.app</strong> y enlazado desde el selector
+                  arcade.</p>
+                <div class="status-meter-track">
+                  <div class="status-meter-fill" style="width: 100%;"></div>
+                </div>
                 <strong class="text-green">✓ Operativo online</strong>
               </article>
             </div>
@@ -667,11 +731,13 @@
             <div class="learnings-strip">
               <div class="learning-item">
                 <strong>Objetivo principal del Sprint 3</strong>
-                <span>Entregar el MVP con el frontend de la plataforma funcionando junto con su happy path y validarlo con profesionales reales.</span>
+                <span>Entregar el MVP con el frontend de la plataforma funcionando junto con su happy path y validarlo
+                  con profesionales reales.</span>
               </div>
               <div class="learning-item">
                 <strong>Resultado de evaluación</strong>
-                <span>Se ha cumplido correctamente, permitiendo aterrizar requisitos concretos para el backend mínimo de Sprint 4.</span>
+                <span>Se ha cumplido correctamente, permitiendo aterrizar requisitos concretos para el backend mínimo de
+                  Sprint 4.</span>
               </div>
             </div>
           </div>
@@ -695,14 +761,18 @@
             <div class="annex-grid-2">
               <article class="annex-card" style="border-top: 3px solid var(--gold-bright);">
                 <h3 class="text-gold">1. Retraso del vídeo Happy Path</h3>
-                <p><strong>Problema:</strong> No se pudo grabar el recorrido del vídeo hasta que la plataforma formativa del MVP estuvo finalizada por completo.</p>
-                <p><strong>Resolución:</strong> Se priorizó cerrar las vistas clave del flujo (Login, Shock Room, Tienda y Panel Admin) para desbloquear la grabación final.</p>
+                <p><strong>Problema:</strong> No se pudo grabar el recorrido del vídeo hasta que la plataforma formativa
+                  del MVP estuvo finalizada por completo.</p>
+                <p><strong>Resolución:</strong> Se priorizó cerrar las vistas clave del flujo (Login, Shock Room, Tienda
+                  y Panel Admin) para desbloquear la grabación final.</p>
               </article>
 
               <article class="annex-card" style="border-top: 3px solid var(--cyan);">
                 <h3 class="text-cyan">2. Conflictos de merge en Git</h3>
-                <p><strong>Problema:</strong> Los distintos horarios de trabajo entre desarrolladores provocaron conflictos al integrar ramas paralelas.</p>
-                <p><strong>Resolución:</strong> Revisión conjunta de merges y compromiso de usar ramas ordenadas, mensajes de commit claros y comunicación más frecuente.</p>
+                <p><strong>Problema:</strong> Los distintos horarios de trabajo entre desarrolladores provocaron
+                  conflictos al integrar ramas paralelas.</p>
+                <p><strong>Resolución:</strong> Revisión conjunta de merges y compromiso de usar ramas ordenadas,
+                  mensajes de commit claros y comunicación más frecuente.</p>
               </article>
             </div>
           </div>
@@ -720,7 +790,6 @@
           <div class="slide-inner">
             <div class="slide-head">
               <h2 class="slide-title">Anexo A3: Start, Stop &amp; Continue individual</h2>
-              <p class="slide-lead">Compromiso actualizado de los 6 integrantes tras la retrospectiva del Sprint 3.</p>
             </div>
 
             <table class="ssc-table">
@@ -734,37 +803,67 @@
               </thead>
               <tbody>
                 <tr>
-                  <td class="ssc-member-cell"><img src="../assets/avatars/avatar_ivan_full.png" alt="Iván" class="ssc-mini-avatar">Iván (PO)</td>
+                  <td class="ssc-member-cell">
+                    <div class="ssc-member-wrap">
+                      <img src="../assets/avatars/avatar_ivan_bust.png" alt="Iván" class="ssc-mini-avatar">
+                      <span>Iván (PO)</span>
+                    </div>
+                  </td>
                   <td>Organizar mejor mis tareas</td>
                   <td>Faltar a las reuniones</td>
                   <td>Seguir actuando como Product Owner</td>
                 </tr>
                 <tr>
-                  <td class="ssc-member-cell"><img src="../assets/avatars/avatar_nico_full.png" alt="Nicolás" class="ssc-mini-avatar">Nicolás (SM)</td>
+                  <td class="ssc-member-cell">
+                    <div class="ssc-member-wrap">
+                      <img src="../assets/avatars/avatar_nico_bust.png" alt="Nicolás" class="ssc-mini-avatar">
+                      <span>Nicolás (SM)</span>
+                    </div>
+                  </td>
                   <td>Documentar mejor los commits realizados</td>
                   <td>Pensar demasiado decisiones y pasar antes a la acción</td>
                   <td>Documentar progreso, decisiones y necesidades</td>
                 </tr>
                 <tr>
-                  <td class="ssc-member-cell"><img src="../assets/avatars/avatar_nacho_full.png" alt="Nacho" class="ssc-mini-avatar">Nacho (Dev)</td>
+                  <td class="ssc-member-cell">
+                    <div class="ssc-member-wrap">
+                      <img src="../assets/avatars/avatar_nacho_bust.png" alt="Nacho" class="ssc-mini-avatar">
+                      <span>Nacho (Dev)</span>
+                    </div>
+                  </td>
                   <td>Usar ramas al trabajar con el equipo de software</td>
                   <td>Commits con mensajes mal redactados o inadecuados</td>
                   <td>Seguir pidiendo feedback sobre el desarrollo</td>
                 </tr>
                 <tr>
-                  <td class="ssc-member-cell"><img src="../assets/avatars/avatar_mario_full.png" alt="Mario" class="ssc-mini-avatar">Mario (QA)</td>
+                  <td class="ssc-member-cell">
+                    <div class="ssc-member-wrap">
+                      <img src="../assets/avatars/avatar_mario_bust.png" alt="Mario" class="ssc-mini-avatar">
+                      <span>Mario (QA)</span>
+                    </div>
+                  </td>
                   <td>Comunicar más a menudo mis avances al equipo</td>
                   <td>No contrastar mi opinión con el grupo</td>
                   <td>Gestionar tareas de todos con Trello actualizado</td>
                 </tr>
                 <tr>
-                  <td class="ssc-member-cell"><img src="../assets/avatars/avatar_miguel_full.png" alt="Miguel" class="ssc-mini-avatar">Miguel (Dev)</td>
+                  <td class="ssc-member-cell">
+                    <div class="ssc-member-wrap">
+                      <img src="../assets/avatars/avatar_miguel_bust.png" alt="Miguel" class="ssc-mini-avatar">
+                      <span>Miguel (Dev)</span>
+                    </div>
+                  </td>
                   <td>Programar para aligerar trabajo al resto del equipo</td>
                   <td>Procrastinar tareas sencillas</td>
                   <td>Seguir preguntando al equipo sobre mis decisiones</td>
                 </tr>
                 <tr>
-                  <td class="ssc-member-cell"><img src="../assets/avatars/avatar_alberto_full.png" alt="Alberto" class="ssc-mini-avatar">Alberto (Dev)</td>
+                  <td class="ssc-member-cell">
+                    <div class="ssc-member-wrap">
+                      <img src="../assets/avatars/avatar_alberto_bust.png" alt="Alberto" class="ssc-mini-avatar">
+                      <span>Alberto (Dev)</span>
+                    </div>
+                  </td>
                   <td>Empezar el trabajo antes</td>
                   <td>Dejar el trabajo para el último día</td>
                   <td>Prestar atención a compañeros, grupos y reuniones</td>
@@ -835,54 +934,77 @@
             </div>
 
             <div class="annex-card">
-              <svg viewBox="0 0 920 205" style="width:100%; height:auto;" role="img"
+              <svg viewBox="0 0 920 245" style="width:100%; height:auto;" role="img"
                 aria-label="Diagrama de arquitectura Sprint 4: Frontend Vite React TS Tailwind conectado a Backend mínimo de auditoría, verificación reports@sentinel.com, tienda y buzón">
                 <!-- Caja 1: Frontend -->
-                <rect x="14" y="40" width="215" height="124" rx="10" fill="#101726" stroke="#00e5ff" stroke-width="2" />
-                <text x="121" y="74" fill="#00e5ff" font-size="16" font-weight="700" text-anchor="middle">Frontend Vercel</text>
-                <text x="121" y="99" fill="#cbd5e1" font-size="13" text-anchor="middle">Vite + React TS + Tailwind</text>
-                <text x="121" y="121" fill="#cbd5e1" font-size="13" text-anchor="middle">Login dual + Shock Room</text>
-                <text x="121" y="143" fill="#cbd5e1" font-size="13" text-anchor="middle">Panel Admin + Mercado XP</text>
+                <rect x="10" y="42" width="232" height="160" rx="12" fill="#101726" stroke="#00e5ff"
+                  stroke-width="2.5" />
+                <text x="126" y="82" fill="#00e5ff" font-size="20" font-weight="700" text-anchor="middle">Frontend
+                  Vercel</text>
+                <text x="126" y="114" fill="#cbd5e1" font-size="15.5" text-anchor="middle">Vite + React TS +
+                  Tailwind</text>
+                <text x="126" y="142" fill="#cbd5e1" font-size="15.5" text-anchor="middle">Login dual + Shock
+                  Room</text>
+                <text x="126" y="170" fill="#cbd5e1" font-size="15.5" text-anchor="middle">Panel Admin + Mercado
+                  XP</text>
 
                 <!-- Flecha 1 -->
-                <line x1="229" y1="102" x2="282" y2="102" stroke="#00e5ff" stroke-width="2.5" />
-                <polygon points="290,102 278,96 278,108" fill="#00e5ff" />
+                <line class="svg-line-draw" style="--delay:0.15s;" x1="242" y1="122" x2="288" y2="122" stroke="#00e5ff"
+                  stroke-width="3" />
+                <polygon class="svg-pop" style="--delay:0.45s;" points="298,122 284,114 284,130" fill="#00e5ff" />
 
                 <!-- Caja 2: Backend API -->
-                <rect x="290" y="30" width="230" height="144" rx="10" fill="#162033" stroke="#00ff66" stroke-width="2.5" />
-                <text x="405" y="66" fill="#00ff66" font-size="16" font-weight="700" text-anchor="middle">Backend Sprint 4</text>
-                <text x="405" y="92" fill="#cbd5e1" font-size="13" text-anchor="middle">Logs de envíos simulados</text>
-                <text x="405" y="114" fill="#cbd5e1" font-size="13" text-anchor="middle">Cruce reports@sentinel.com</text>
-                <text x="405" y="136" fill="#cbd5e1" font-size="13" text-anchor="middle">Métricas reales por empleado</text>
-                <text x="405" y="158" fill="#cbd5e1" font-size="13" text-anchor="middle">Gestión de altas y tienda</text>
+                <rect class="svg-pop" style="--delay:0.25s;" x="298" y="28" width="246" height="188" rx="12"
+                  fill="#162033" stroke="#00ff66" stroke-width="2.5" />
+                <text x="421" y="68" fill="#00ff66" font-size="20" font-weight="700" text-anchor="middle">Backend Sprint
+                  4</text>
+                <text x="421" y="102" fill="#cbd5e1" font-size="15.5" text-anchor="middle">Logs de envíos
+                  simulados</text>
+                <text x="421" y="130" fill="#cbd5e1" font-size="15.5" text-anchor="middle">Cruce
+                  reports@sentinel.com</text>
+                <text x="421" y="158" fill="#cbd5e1" font-size="15.5" text-anchor="middle">Métricas reales
+                  empleado</text>
+                <text x="421" y="186" fill="#cbd5e1" font-size="15.5" text-anchor="middle">Gestión de altas y
+                  tienda</text>
 
                 <!-- Flechas derecha -->
-                <line x1="520" y1="68" x2="578" y2="45" stroke="#ffbe0b" stroke-width="2" />
-                <line x1="520" y1="102" x2="578" y2="102" stroke="#a855f7" stroke-width="2" />
-                <line x1="520" y1="136" x2="578" y2="160" stroke="#00ff66" stroke-width="2" />
+                <line class="svg-line-draw" style="--delay:0.42s;" x1="544" y1="80" x2="594" y2="48" stroke="#ffbe0b"
+                  stroke-width="2.5" />
+                <line class="svg-line-draw" style="--delay:0.48s;" x1="544" y1="122" x2="594" y2="122" stroke="#a855f7"
+                  stroke-width="2.5" />
+                <line class="svg-line-draw" style="--delay:0.54s;" x1="544" y1="164" x2="594" y2="196" stroke="#00ff66"
+                  stroke-width="2.5" />
 
                 <!-- Caja 3A -->
-                <rect x="582" y="16" width="322" height="52" rx="8" fill="#101726" stroke="#ffbe0b" stroke-width="2" />
-                <text x="743" y="47" fill="#ffbe0b" font-size="14.5" font-weight="700" text-anchor="middle">Buzón Admin: Alertas reales ajenas a Sentinel</text>
+                <rect x="596" y="14" width="314" height="64" rx="10" fill="#101726" stroke="#ffbe0b"
+                  stroke-width="2.2" />
+                <text x="753" y="52" fill="#ffbe0b" font-size="16" font-weight="700" text-anchor="middle">Buzón Admin:
+                  Alertas reales</text>
 
                 <!-- Caja 3B -->
-                <rect x="582" y="77" width="322" height="52" rx="8" fill="#101726" stroke="#a855f7" stroke-width="2" />
-                <text x="743" y="108" fill="#a855f7" font-size="14.5" font-weight="700" text-anchor="middle">Auditoría + Tasa clics por departamento</text>
+                <rect x="596" y="90" width="314" height="64" rx="10" fill="#101726" stroke="#a855f7"
+                  stroke-width="2.2" />
+                <text x="753" y="128" fill="#a855f7" font-size="16" font-weight="700" text-anchor="middle">Auditoría +
+                  Clics por área</text>
 
                 <!-- Caja 3C -->
-                <rect x="582" y="138" width="322" height="52" rx="8" fill="#101726" stroke="#00ff66" stroke-width="2" />
-                <text x="743" y="169" fill="#00ff66" font-size="14.5" font-weight="700" text-anchor="middle">Puntos, canje de premios y API M365 / Gmail</text>
+                <rect x="596" y="166" width="314" height="64" rx="10" fill="#101726" stroke="#00ff66"
+                  stroke-width="2.2" />
+                <text x="753" y="204" fill="#00ff66" font-size="16" font-weight="700" text-anchor="middle">Puntos,
+                  Tienda y API M365</text>
               </svg>
             </div>
 
             <div class="learnings-strip">
               <div class="learning-item">
                 <strong>Objetivo de un hipotético Sprint 4</strong>
-                <span>Implementar el backend real de la plataforma para ejecutar auditorías en vivo y contrastar reportes en reports@sentinel.com.</span>
+                <span>Implementar el backend real de la plataforma para ejecutar auditorías en vivo y contrastar
+                  reportes en reports@sentinel.com.</span>
               </div>
               <div class="learning-item">
                 <strong>Compromiso para entrega final</strong>
-                <span>Ecosistema conectado donde cada simulación o amenaza externa actualiza la telemetría del empleado al instante.</span>
+                <span>Ecosistema conectado donde cada simulación o amenaza externa actualiza la telemetría del empleado
+                  al instante.</span>
               </div>
             </div>
           </div>
@@ -900,21 +1022,25 @@
           <div class="slide-inner">
             <div class="slide-head">
               <h2 class="slide-title">Anexo A6: Herramientas de IA utilizadas</h2>
-              <p class="slide-lead">Ecosistema Google Gemini y Antigravity integrado en desarrollo, contenido y vídeo.</p>
+              <p class="slide-lead">Ecosistema Google Gemini y Antigravity integrado en desarrollo, contenido y vídeo.
+              </p>
             </div>
 
             <div class="annex-grid-3">
               <article class="annex-card" style="border-top: 3px solid var(--cyan);">
                 <h3 class="text-cyan">IDE Antigravity (Código)</h3>
-                <p>Programación y maquetación del MVP web (<strong>Vite + React TS + Tailwind</strong>), presentaciones y ajustes de interfaz.</p>
+                <p>Programación y maquetación del MVP web (<strong>Vite + React TS + Tailwind</strong>), presentaciones
+                  y ajustes de interfaz.</p>
               </article>
               <article class="annex-card" style="border-top: 3px solid var(--gold-bright);">
                 <h3 class="text-gold">Google Gemini (Docs y Contenido)</h3>
-                <p>Integrado con Google Docs y Gmail para estructurar guiones, documentación, copys de correos trampa y síntesis.</p>
+                <p>Integrado con Google Docs y Gmail para estructurar guiones, documentación, copys de correos trampa y
+                  síntesis.</p>
               </article>
               <article class="annex-card" style="border-top: 3px solid var(--green);">
                 <h3 class="text-green">Generación visual y vídeo</h3>
-                <p>Herramientas de IA de Google para generación de vídeo conceptual, retratos de apoyo y recursos gráficos.</p>
+                <p>Herramientas de IA de Google para generación de vídeo conceptual, retratos de apoyo y recursos
+                  gráficos.</p>
               </article>
             </div>
           </div>
@@ -930,40 +1056,48 @@
         <section class="slide" id="slide-15" data-idx="14" data-block="annex" data-code="ANEXO A7"
           data-title="Anexo A7: Ficha Entrevista #1 (CPS)" data-slot="ANEXO Q&amp;A · Respaldo">
           <div class="slide-inner">
-            <div class="slide-head">
-              <div>
-                <h2 class="slide-title">Anexo A7: Entrevista #1 · Yolanda Jareño</h2>
-                <p class="slide-lead" style="text-align:left;">Ficha CPS · Codirectora en editorial de posventa automoción (10 empleados)</p>
-              </div>
+            <div class="slide-head" style="align-items: center;">
               <div class="cps-head-person">
                 <img src="assets/entrevistada_yolanda.jpg" alt="Yolanda Jareño" class="cps-head-avatar">
+                <div>
+                  <h2 class="slide-title">Anexo A7: Entrevista #1 · Yolanda Jareño</h2>
+                  <p class="slide-lead" style="text-align:left;">Ficha CPS · Codirectora en editorial de posventa
+                    automoción (10 empleados)</p>
+                </div>
               </div>
             </div>
 
             <div class="cps-grid">
               <article class="cps-card">
                 <span class="cps-card-label">1. PERFIL DEL CLIENTE</span>
-                <p>Codirectora de editorial B2B (impresos, medios digitales, newsletters y eventos). Equipo de 10 personas con ordenador y correo; ella misma gestiona el soporte TI básico y subcontrata incidencias.</p>
+                <p>Codirectora de editorial B2B (impresos, medios digitales, newsletters y eventos). Equipo de 10
+                  personas con ordenador y correo; ella misma gestiona el soporte TI básico y subcontrata incidencias.
+                </p>
               </article>
 
               <article class="cps-card">
                 <span class="cps-card-label">2. NECESIDADES</span>
-                <p>Mantener protegidos los sistemas y cuentas corporativas de forma autónoma, evitando cargas adicionales de gestión en su jornada diaria.</p>
+                <p>Mantener protegidos los sistemas y cuentas corporativas de forma autónoma, evitando cargas
+                  adicionales de gestión en su jornada diaria.</p>
               </article>
 
               <article class="cps-card">
                 <span class="cps-card-label">3. PROBLEMAS</span>
-                <p>Falta de tiempo, cero formación específica en ciberseguridad hasta hoy y antecedente real del robo de su página de Facebook hace 4 años, además de correos con virus y suplantación.</p>
+                <p>Falta de tiempo, cero formación específica en ciberseguridad hasta hoy y antecedente real del robo de
+                  su página de Facebook hace 4 años, además de correos con virus y suplantación.</p>
               </article>
 
               <article class="cps-card">
                 <span class="cps-card-label">4. ALTERNATIVAS ACTUALES</span>
-                <p>Sin servicio específico de ciberseguridad: solo antivirus de Windows, 2FA y seguridad delegada en plataformas externas (Odoo).</p>
+                <p>Sin servicio específico de ciberseguridad: solo antivirus de Windows, 2FA y seguridad delegada en
+                  plataformas externas (Odoo).</p>
               </article>
 
               <article class="cps-card is-wide">
                 <span class="cps-card-label">5. VALIDACIÓN DE LA SOLUCIÓN SENTINEL</span>
-                <p>Valora muy positivamente las simulaciones y la formación inmediata tras el fallo («práctica y continuada»). Señala que en 10 personas sobran departamentos y premios, y condiciona el pago a percibir mayor urgencia y retorno.</p>
+                <p>Valora muy positivamente las simulaciones y la formación inmediata tras el fallo («práctica y
+                  continuada»). Señala que en 10 personas sobran departamentos y premios, y condiciona el pago a
+                  percibir mayor urgencia y retorno.</p>
               </article>
             </div>
           </div>
@@ -979,40 +1113,47 @@
         <section class="slide" id="slide-16" data-idx="15" data-block="annex" data-code="ANEXO A8"
           data-title="Anexo A8: Ficha Entrevista #2 (CPS)" data-slot="ANEXO Q&amp;A · Respaldo">
           <div class="slide-inner">
-            <div class="slide-head">
-              <div>
-                <h2 class="slide-title">Anexo A8: Entrevista #2 · Jesús Fernando Oya</h2>
-                <p class="slide-lead" style="text-align:left;">Ficha CPS · Director Comercial en 7Play (Operador local de telecomunicaciones)</p>
-              </div>
+            <div class="slide-head" style="align-items: center;">
               <div class="cps-head-person">
                 <img src="assets/entrevistado_jesus.jpg" alt="Jesús Fernando Oya" class="cps-head-avatar">
+                <div>
+                  <h2 class="slide-title">Anexo A8: Entrevista #2 · Jesús Fernando Oya</h2>
+                  <p class="slide-lead" style="text-align:left;">Ficha CPS · Director Comercial en 7Play (Operador local
+                    de telecomunicaciones)</p>
+                </div>
               </div>
             </div>
 
             <div class="cps-grid">
               <article class="cps-card">
                 <span class="cps-card-label">1. PERFIL DEL CLIENTE</span>
-                <p>Director Comercial en operador local de telecomunicaciones (fibra óptica, móvil y TV). Dispone de CTO e ingeniería; el 70% de la plantilla trabaja con ordenador y correo corporativo.</p>
+                <p>Director Comercial en operador local de telecomunicaciones (fibra óptica, móvil y TV). Dispone de CTO
+                  e ingeniería; el 70% de la plantilla trabaja con ordenador y correo corporativo.</p>
               </article>
 
               <article class="cps-card">
                 <span class="cps-card-label">2. NECESIDADES</span>
-                <p>Proteger bases de datos de clientes e información confidencial, garantizando la fiabilidad del servicio y evitando preocupaciones operativas.</p>
+                <p>Proteger bases de datos de clientes e información confidencial, garantizando la fiabilidad del
+                  servicio y evitando preocupaciones operativas.</p>
               </article>
 
               <article class="cps-card">
                 <span class="cps-card-label">3. PROBLEMAS</span>
-                <p>Reciben ataques a diario y ya han sufrido caídas de empleados en correos fraudulentos (contenidas hasta hoy por sus medidas técnicas, pero con riesgo latente).</p>
+                <p>Reciben ataques a diario y ya han sufrido caídas de empleados en correos fraudulentos (contenidas
+                  hasta hoy por sus medidas técnicas, pero con riesgo latente).</p>
               </article>
 
               <article class="cps-card">
                 <span class="cps-card-label">4. ALTERNATIVAS ACTUALES</span>
-                <p>Antivirus, infraestructura en Google Cloud (sin local), cursos de formación y manuales de buen uso.</p>
+                <p>Antivirus, infraestructura en Google Cloud (sin local), cursos de formación y manuales de buen uso.
+                </p>
               </article>
 
               <article class="cps-card is-wide">
                 <span class="cps-card-label">5. VALIDACIÓN DE LA SOLUCIÓN SENTINEL</span>
-                <p>«Hacer participar al empleado en la seguridad con correos constantes es lo más valioso; no hay nada parecido». Ve clara complementariedad con su stack y contrataría ampliando analítica de comportamiento.</p>
+                <p>«Hacer participar al empleado en la seguridad con correos constantes es lo más valioso; no hay nada
+                  parecido». Ve clara complementariedad con su stack y contrataría ampliando analítica de
+                  comportamiento.</p>
               </article>
             </div>
           </div>
@@ -1036,39 +1177,55 @@
             <div class="sources-grid">
               <article class="source-card">
                 <div class="source-card-title">Verizon Data Breach Investigations Report (DBIR) 2025</div>
-                <p class="source-card-stat">60% de las brechas implican el factor humano; tiempo mediano de clic &lt; 60 s y ~20% (1 de cada 5) reporta a IT.</p>
-                <a href="https://verizon.com/dbir" target="_blank" rel="noopener noreferrer" class="source-link">https://verizon.com/dbir ↗</a>
+                <p class="source-card-stat">60% de las brechas implican el factor humano; tiempo mediano de clic &lt; 60
+                  s y ~20% (1 de cada 5) reporta a IT.</p>
+                <a href="https://verizon.com/dbir" target="_blank" rel="noopener noreferrer"
+                  class="source-link">https://verizon.com/dbir ↗</a>
               </article>
 
               <article class="source-card">
                 <div class="source-card-title">KnowBe4 Phishing Benchmarking Report 2025</div>
-                <p class="source-card-stat">33,1% tasa base de clics en phishing sin formación continua y reducción por debajo del 10% tras entrenar.</p>
-                <a href="https://www.knowbe4.com/phishing-benchmarking-analysis-center" target="_blank" rel="noopener noreferrer" class="source-link">https://www.knowbe4.com/phishing-benchmarking-analysis-center ↗</a>
+                <p class="source-card-stat">33,1% tasa base de clics en phishing sin formación continua y reducción por
+                  debajo del 10% tras entrenar.</p>
+                <a href="https://www.knowbe4.com/phishing-benchmarking-analysis-center" target="_blank"
+                  rel="noopener noreferrer"
+                  class="source-link">https://www.knowbe4.com/phishing-benchmarking-analysis-center ↗</a>
               </article>
 
               <article class="source-card">
                 <div class="source-card-title">INCIBE · Balance de Ciberseguridad 2025</div>
-                <p class="source-card-stat">122.223 incidentes gestionados en España (+26% interanual), 25.133 casos de phishing y 45.445 de fraude online.</p>
-                <a href="https://www.incibe.es" target="_blank" rel="noopener noreferrer" class="source-link">https://www.incibe.es ↗</a>
+                <p class="source-card-stat">122.223 incidentes gestionados en España (+26% interanual), 25.133 casos de
+                  phishing y 45.445 de fraude online.</p>
+                <a href="https://www.incibe.es" target="_blank" rel="noopener noreferrer"
+                  class="source-link">https://www.incibe.es ↗</a>
               </article>
 
               <article class="source-card">
                 <div class="source-card-title">IBM Security / Ponemon · Cost of a Data Breach</div>
-                <p class="source-card-stat">Ciclo medio de ~254 días para identificar y contener intrusiones originadas por ingeniería social / phishing.</p>
-                <a href="https://www.ibm.com/security/data-breach" target="_blank" rel="noopener noreferrer" class="source-link">https://www.ibm.com/security/data-breach ↗</a>
+                <p class="source-card-stat">Ciclo medio de ~254 días para identificar y contener intrusiones originadas
+                  por ingeniería social / phishing.</p>
+                <a href="https://www.ibm.com/security/data-breach" target="_blank" rel="noopener noreferrer"
+                  class="source-link">https://www.ibm.com/security/data-breach ↗</a>
               </article>
 
               <article class="source-card">
                 <div class="source-card-title">ITGlobal &amp; INCIBE · Impacto económico en pymes</div>
-                <p class="source-card-stat">Rango estimado de 35.000 € a 80.000 € por ataque exitoso (parada operativa, transferencias y recuperación).</p>
-                <a href="https://www.incibe.es" target="_blank" rel="noopener noreferrer" class="source-link">https://www.incibe.es ↗</a>
+                <p class="source-card-stat">Rango estimado de 35.000 € a 80.000 € por ataque exitoso (parada operativa,
+                  transferencias y recuperación).</p>
+                <a href="https://www.incibe.es" target="_blank" rel="noopener noreferrer"
+                  class="source-link">https://www.incibe.es ↗</a>
               </article>
 
               <article class="source-card">
                 <div class="source-card-title">Normativa Europea: Directiva NIS2 y RGPD</div>
-                <p class="source-card-stat">Directiva (UE) 2022/2555 y Reglamento (UE) 2016/679 sobre formación en ciberseguridad y gestión de riesgos.</p>
-                <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32022L2555" target="_blank" rel="noopener noreferrer" class="source-link">https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32022L2555 ↗</a>
-                <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32016R0679" target="_blank" rel="noopener noreferrer" class="source-link">https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32016R0679 ↗</a>
+                <p class="source-card-stat">Directiva (UE) 2022/2555 y Reglamento (UE) 2016/679 sobre formación en
+                  ciberseguridad y gestión de riesgos.</p>
+                <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32022L2555" target="_blank"
+                  rel="noopener noreferrer"
+                  class="source-link">https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32022L2555 ↗</a>
+                <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32016R0679" target="_blank"
+                  rel="noopener noreferrer"
+                  class="source-link">https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32016R0679 ↗</a>
               </article>
             </div>
           </div>
@@ -1094,7 +1251,7 @@
               <ul class="checklist-list">
                 <li class="checklist-item is-done">
                   <span>1. Presentación + Anexo (PDF 16:9)</span>
-                  <strong class="text-green">✓ Exportable (botón PDF)</strong>
+                  <strong class="text-green">✓ Exportable (Ctrl+P)</strong>
                 </li>
                 <li class="checklist-item" data-pending="enlaces-videos"
                   data-pending-slide="Anexo A10 · Checklist BlackBoard"
@@ -1138,17 +1295,21 @@
 
       <nav class="hud-nav-buttons" aria-label="Controles de navegación">
         <button type="button" id="btn-prev" class="btn-arcade-nav" title="Anterior (←)">◀ PREV</button>
-        <button type="button" id="btn-stage-select" class="btn-arcade-nav" title="Mapa de diapositivas (S)">MAPA</button>
+        <button type="button" id="btn-stage-select" class="btn-arcade-nav"
+          title="Mapa de diapositivas (S)">MAPA</button>
         <button type="button" id="btn-next" class="btn-arcade-nav" title="Siguiente (→ / Espacio)">NEXT ▶</button>
-        <button type="button" id="btn-toggle-annex" class="btn-arcade-nav is-annex" title="Ir al Anexo Q&amp;A (A)">ANEXO</button>
+        <button type="button" id="btn-toggle-annex" class="btn-arcade-nav is-annex"
+          title="Ir al Anexo Q&amp;A (A)">ANEXO</button>
       </nav>
 
       <div class="hud-controls-right">
         <button type="button" id="btn-toggle-sound" class="btn-hud-icon" title="Sonido arcade (M)">🔊 AUDIO</button>
         <button type="button" id="btn-toggle-crt" class="btn-hud-icon" title="Filtro CRT (T)">📺 CRT</button>
-        <button type="button" id="btn-toggle-speakers" class="btn-hud-icon active" title="Mostrar/ocultar ponentes (H)">👾 PONENTES</button>
+        <button type="button" id="btn-toggle-speakers" class="btn-hud-icon active"
+          title="Mostrar/ocultar ponentes (H)">👾 PONENTES</button>
         <a href="../index.html" class="btn-hud-icon" title="Volver al Selector Arcade">🕹️ ARCADE</a>
-        <button type="button" id="btn-toggle-fullscreen" class="btn-hud-icon" title="Pantalla completa (F)">⛶ FULL</button>
+        <button type="button" id="btn-toggle-fullscreen" class="btn-hud-icon" title="Pantalla completa (F)">⛶
+          FULL</button>
       </div>
     </footer>
 
@@ -1203,7 +1364,8 @@
         <button type="button" id="pending-modal-close" class="modal-close">ESC [X]</button>
       </div>
       <p class="text-soft" style="font-size:0.95rem;">
-        Estas secciones están marcadas visualmente para que puedas enviarnos los datos que faltan. Haz clic en cualquiera para ir directo a su diapositiva.
+        Estas secciones están marcadas visualmente para que puedas enviarnos los datos que faltan. Haz clic en
+        cualquiera para ir directo a su diapositiva.
       </p>
       <div class="pending-list" id="pending-list-container"></div>
     </div>
