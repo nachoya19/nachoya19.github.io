@@ -2245,6 +2245,113 @@ button, input, select {
   }
 }
 
+/* ---------- Vídeo Happy Path / Demo MVP (Sprint 3) ---------- */
+.happypath-block {
+  margin-top: clamp(3rem, 6vh, 5rem);
+}
+
+.happypath-header {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto clamp(1.4rem, 2.8vh, 2.2rem);
+}
+
+.happypath-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.8vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 0.65rem;
+}
+
+.happypath-lead {
+  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+
+.cinema-player-happypath {
+  border-color: rgba(0, 229, 255, 0.28);
+}
+
+.cinema-topbar-static {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(0.55rem, 1vw, 0.8rem) clamp(0.9rem, 2vw, 1.5rem);
+  background: #0b101d;
+  border-bottom: 1px solid var(--border);
+  font-size: clamp(0.68rem, 0.85vw, 0.82rem);
+  color: var(--muted);
+}
+
+.rec-dot.is-cyan {
+  background: var(--cyan);
+}
+
+.cinema-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #000000;
+}
+
+.cinema-footer-bar {
+  padding: clamp(0.8rem, 1.4vw, 1.15rem) clamp(1rem, 2vw, 1.6rem);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+}
+
+.cinema-footer-text {
+  font-size: clamp(0.88rem, 1.05vw, 1rem);
+  color: var(--text-soft);
+}
+
+.cinema-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.happypath-btn {
+  padding: 0.5rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-soft);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 0.18s var(--ease-out), color 0.18s var(--ease-out), background-color 0.18s var(--ease-out), transform 0.18s var(--ease-out);
+}
+
+.happypath-btn:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  transform: translateY(-1px);
+}
+
+.happypath-btn.is-primary {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: #050811;
+}
+
+.happypath-btn.is-primary:hover {
+  background: #67f2ff;
+  border-color: #67f2ff;
+  color: #050811;
+}
+
 /* ==========================================================================
    Q&A: PREGUNTAS FRECUENTES (RESPUESTAS CLARAS PARA GERENTES)
    ========================================================================== */
