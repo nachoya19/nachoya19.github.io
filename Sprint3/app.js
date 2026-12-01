@@ -736,8 +736,6 @@
       goToSlide(totalSlides - 1);
     } else if (e.key.toLowerCase() === 's') {
       btnStageSelect.click();
-    } else if (e.key.toLowerCase() === 'p') {
-      hudPendingBtn.click();
     } else if (e.key.toLowerCase() === 'a') {
       btnToggleAnnex.click();
     } else if (e.key.toLowerCase() === 'c') {

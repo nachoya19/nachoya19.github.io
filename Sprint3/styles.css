@@ -251,7 +251,7 @@ img {
 }
 
 .hud-pending-btn {
-  display: inline-flex;
+  display: none;
   align-items: center;
   gap: 0.4rem;
   padding: 0.24rem 0.68rem;
