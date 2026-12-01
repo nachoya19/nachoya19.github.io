@@ -179,12 +179,23 @@
         badgeId: 'badge-p2',
         speakLabel: '2P ALBERTO · HABLA',
         standbyLabel: '2P ALBERTO'
+      },
+      p3: {
+        id: 'p3',
+        src: 'assets/speaker_mario.png',
+        fallbackSrc: '../assets/sprites/sprites_p2_clean.png',
+        containerId: 'speaker-p3',
+        canvasId: 'canvas-p3',
+        badgeId: 'badge-p3',
+        speakLabel: '3P MARIO · HABLA',
+        standbyLabel: '3P MARIO'
       }
     };
 
     const speakers = {
       p1: { ...CONFIG.p1, loaded: false, frames: [], width: 0, height: 0, container: null, canvas: null, badge: null },
-      p2: { ...CONFIG.p2, loaded: false, frames: [], width: 0, height: 0, container: null, canvas: null, badge: null }
+      p2: { ...CONFIG.p2, loaded: false, frames: [], width: 0, height: 0, container: null, canvas: null, badge: null },
+      p3: { ...CONFIG.p3, loaded: false, frames: [], width: 0, height: 0, container: null, canvas: null, badge: null }
     };
 
     let activeSpeaker = 'p1';
@@ -271,7 +282,9 @@
         if (state === 'active') {
           s.badge.textContent = s.speakLabel;
         } else if (state === 'reacting') {
-          s.badge.textContent = speakerId === 'p1' ? '★ 1P NACHO ★' : '★ 2P ALBERTO ★';
+          if (speakerId === 'p1') s.badge.textContent = '★ 1P NACHO ★';
+          else if (speakerId === 'p2') s.badge.textContent = '★ 2P ALBERTO ★';
+          else s.badge.textContent = '★ 3P MARIO ★';
         } else {
           s.badge.textContent = s.standbyLabel;
         }
@@ -284,11 +297,12 @@
         manualOverride = false;
       }
 
-      // Slide 1 (Portada): ocultos para dejar el protagonismo al título y avatares
-      if (slideIdx === 0) {
+      // Slide 1 (Portada) y todo el Anexo: sin sprites
+      if (slideIdx === 0 || slideIdx >= MAIN_COUNT) {
         bothSpeaking = false;
         applyState('p1', 'hidden', 0);
         applyState('p2', 'hidden', 0);
+        applyState('p3', 'hidden', 0);
         return;
       }
 
@@ -297,49 +311,54 @@
         bothSpeaking = false;
         applyState('p1', 'reacting', 5);
         applyState('p2', 'reacting', 5);
+        applyState('p3', 'hidden', 0);
         return;
       }
+
+      const rightPartner = (slideIdx === 5) ? 'p3' : 'p2';
+      const hiddenRight = (slideIdx === 5) ? 'p2' : 'p3';
 
       if (!manualOverride) {
         bothSpeaking = false;
         if (slideIdx >= 1 && slideIdx <= 3) {
-          // Slides 2, 3, 4: Nacho
-          activeSpeaker = 'p1';
-        } else if (slideIdx === 4 || slideIdx === 6) {
-          // Slides 5 y 7: Alberto
+          // Slides 2, 3, 4: Alberto
           activeSpeaker = 'p2';
         } else if (slideIdx === 5) {
-          // Slide 6 (Demo MVP): Alberto narra mientras Nacho opera
+          // Slide 6: Nacho y Mario
           bothSpeaking = true;
+          activeSpeaker = 'p1';
         } else {
-          // Anexo: alternable, arranca Nacho en pares y Alberto en impares
-          activeSpeaker = (slideIdx % 2 === 0) ? 'p1' : 'p2';
+          // Slides 5 y 7: Nacho (Alberto apagado en standby)
+          activeSpeaker = 'p1';
         }
       }
 
       const talkFrame = TALK_FRAMES[talkStep % TALK_FRAMES.length];
+      applyState(hiddenRight, 'hidden', 0);
       if (bothSpeaking) {
         applyState('p1', 'active', talkFrame);
-        applyState('p2', 'active', talkFrame);
+        applyState(rightPartner, 'active', talkFrame);
       } else if (activeSpeaker === 'p1') {
         applyState('p1', 'active', talkFrame);
-        applyState('p2', 'inactive', 0);
+        applyState(rightPartner, 'inactive', 0);
       } else {
         applyState('p1', 'inactive', 0);
-        applyState('p2', 'active', talkFrame);
+        applyState(rightPartner, 'active', talkFrame);
       }
     }
 
     function toggle() {
+      if (currentIndex === 0 || currentIndex === 7 || currentIndex >= MAIN_COUNT) return;
+      const rightPartner = (currentIndex === 5) ? 'p3' : 'p2';
       bothSpeaking = false;
       manualOverride = true;
-      activeSpeaker = activeSpeaker === 'p1' ? 'p2' : 'p1';
+      activeSpeaker = activeSpeaker === 'p1' ? rightPartner : 'p1';
       update(currentIndex, false);
       AudioEngine.playBlip(true);
     }
 
     function init() {
-      ['p1', 'p2'].forEach((id) => {
+      ['p1', 'p2', 'p3'].forEach((id) => {
         const s = speakers[id];
         s.container = document.getElementById(s.containerId);
         s.canvas = document.getElementById(s.canvasId);
@@ -363,11 +382,12 @@
 
       setInterval(() => {
         talkStep++;
-        if (currentIndex === 0 || currentIndex === 7) return;
+        if (currentIndex === 0 || currentIndex === 7 || currentIndex >= MAIN_COUNT) return;
         const talkFrame = TALK_FRAMES[talkStep % TALK_FRAMES.length];
         if (bothSpeaking) {
+          const rightPartner = (currentIndex === 5) ? 'p3' : 'p2';
           renderFrame('p1', talkFrame);
-          renderFrame('p2', talkFrame);
+          renderFrame(rightPartner, talkFrame);
         } else {
           renderFrame(activeSpeaker, talkFrame);
         }

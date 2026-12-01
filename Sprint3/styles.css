@@ -408,8 +408,9 @@ img {
   gap: clamp(0.6rem, 1.35vh, 1.25rem);
 }
 
-/* Slide 1 no tiene sprites, puede aprovechar aún más ancho */
-#slide-1 .slide-inner {
+/* Slide 1 y Anexo no tienen sprites, aprovechan aún más ancho */
+#slide-1 .slide-inner,
+.slide[data-block="annex"] .slide-inner {
   width: min(1760px, calc(100vw - 2.5rem));
 }
 
@@ -1125,6 +1126,28 @@ img {
   color: var(--cyan);
 }
 
+.browser-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.browser-planb-btn {
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: border-color 0.18s var(--ease-out), color 0.18s var(--ease-out);
+}
+
+.browser-planb-btn:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
 .browser-open-btn {
   padding: 0.25rem 0.7rem;
   border-radius: var(--r-sm);
@@ -1802,6 +1825,12 @@ img {
   border-color: var(--gold-bright);
   color: var(--gold-bright);
   box-shadow: 0 0 10px rgba(255, 190, 11, 0.35);
+}
+
+.sprite-speaker-container.mario.active .sprite-speaker-badge {
+  border-color: var(--green);
+  color: var(--green);
+  box-shadow: 0 0 10px rgba(0, 255, 102, 0.35);
 }
 
 .sprite-speaker-container.inactive {
